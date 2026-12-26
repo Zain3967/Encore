@@ -16,6 +16,7 @@ A macOS Now Playing style sidebar media player for [Zen Browser](https://zen-bro
 - Previous, play/pause, next, picture-in-picture and close buttons appear when you hover the card
 - Stays visible while a video is in picture-in-picture
 - Removes emoji from titles and shows a LIVE label for streams that report no position
+- Optional pin button that keeps the player open
 - Colors follow your Zen theme (`--zen-sidebar-notification-bg`, `--zen-primary-color`, `--zen-colors-secondary`), so color mods such as Catppuccin apply to it
 
 ## Install
@@ -26,7 +27,7 @@ A macOS Now Playing style sidebar media player for [Zen Browser](https://zen-bro
 
 ## Customize
 
-The look is set by CSS variables at the top of `chrome.css`, under `#zen-media-controls-toolbar`: card height (collapsed and expanded), corner radius, artwork and ring size, and the spring animation. Change them there.
+The look is set by CSS variables at the top of `modules/player.css`, under `#zen-media-controls-toolbar`: card height (collapsed and expanded), corner radius, artwork and ring size, and the spring animation. Change them there.
 
 ## Not included
 
