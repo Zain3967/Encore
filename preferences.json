@@ -22,6 +22,12 @@
     "defaultValue": false
   },
   {
+    "type": "checkbox",
+    "property": "zen-now-playing-youtube-channel-picture",
+    "label": "Show the YouTube channel picture instead of the thumbnail",
+    "defaultValue": false
+  },
+  {
     "type": "separator",
     "label": "Pin"
   },
