@@ -462,6 +462,7 @@
     }
     const fraction = Number(bar.value) / 100;
     setRing(card, fraction);
+    card.element.style.setProperty("--zen-now-playing-progress", `${fraction * 100}%`);
     if (durationEl) {
       const played = fraction * card.duration;
       durationEl.textContent = `-${card.formatSecondsToTime(Math.max(0, card.duration - played))}`;
@@ -746,7 +747,15 @@
     if (!button) {
       return;
     }
+    const thumbnail = art;
     art = youTubeAvatar(card) || art;
+    // background for the other styles: the thumbnail, even when the channel picture is on
+    const cover = thumbnail || art;
+    if (cover) {
+      card.element.style.setProperty("--zen-now-playing-cover", `url("${cover.replace(/"/g, "%22")}")`);
+    } else {
+      card.element.style.removeProperty("--zen-now-playing-cover");
+    }
     ensureRing(button);
     if (art) {
       const previous = button.getAttribute("zia-art");
@@ -890,6 +899,8 @@
       for (const name of ["wave", "still", "muted"]) {
         element.style.removeProperty(`--zia-sound-${name}`);
       }
+      element.style.removeProperty("--zen-now-playing-cover");
+      element.style.removeProperty("--zen-now-playing-progress");
       delete element.__ziaArtUrl;
       delete element.__ziaColors;
       delete element.__ziaSoundWatch;
