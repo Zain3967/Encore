@@ -27,6 +27,35 @@
     "label": "Show the YouTube channel picture instead of the thumbnail",
     "defaultValue": false
   },
+    {
+    "type": "dropdown",
+    "property": "zen-now-playing-style",
+    "label": "Player style",
+    "defaultValue": "default",
+    "options": [
+      { "label": "Default", "value": "default" },
+      { "label": "Material 3 Expressive", "value": "material" }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-now-playing-material-seekbar",
+    "label": "Seekbar shape",
+    "defaultValue": "wavy",
+    "options": [
+      { "label": "Wavy", "value": "wavy" },
+      { "label": "Straight", "value": "straight" }
+    ],
+    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "material" } }]
+  },
+  {
+    "type": "string",
+    "property": "zen-now-playing-material-blur",
+    "label": "Background blur in pixels (0 to 60)",
+    "placeholder": "18",
+    "defaultValue": "18",
+    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "material" } }]
+  },
   {
     "type": "separator",
     "label": "Pin"
