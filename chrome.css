@@ -1,3 +1,4 @@
 /* Zen Now Playing: one file per style or feature, in modules/ */
 @import url("modules/player.css");
 @import url("modules/pin.css");
+@import url("modules/style-material.css");
