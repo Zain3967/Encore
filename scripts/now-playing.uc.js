@@ -464,8 +464,12 @@
     setRing(card, fraction);
     card.element.style.setProperty("--zen-now-playing-progress", `${fraction * 100}%`);
     if (durationEl) {
+      // the Nothing style shows the total length, the others the time left
+      const nothing = document.getElementById("zen-media-controls-toolbar")?.getAttribute("zen-now-playing-style") === "nothing";
       const played = fraction * card.duration;
-      durationEl.textContent = `-${card.formatSecondsToTime(Math.max(0, card.duration - played))}`;
+      durationEl.textContent = nothing
+        ? `/${card.formatSecondsToTime(card.duration)}`
+        : `-${card.formatSecondsToTime(Math.max(0, card.duration - played))}`;
     }
   }
 
