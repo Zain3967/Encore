@@ -655,16 +655,17 @@
   function askYouTubeAvatar(browser) {
     const mm = browser.messageManager;
     const name = `zen-now-playing-avatar-${++avatarRequest}`;
-    const selector = [
-      "ytd-watch-metadata #owner #avatar img",
-      "ytd-video-owner-renderer #avatar img",
-      "#owner #avatar img",
-      "ytd-reel-video-renderer[is-active] #avatar img",
-      "ytd-reel-video-renderer[is-active] yt-decorated-avatar-view-model img",
-      "ytd-reel-video-renderer[is-active] reel-channel-bar-view-model img",
-    ].join(", ");
+    // kept apart by page type: YouTube leaves the other page's elements around, hidden
+    const watch = "ytd-watch-metadata #owner #avatar img, ytd-video-owner-renderer #avatar img, #owner #avatar img";
+    const shorts = "yt-reel-channel-bar-view-model yt-decorated-avatar-view-model img";
     const script = `(() => {
-      const img = content.document.querySelector(${JSON.stringify(selector)});
+      const isShort = content.location.pathname.startsWith("/shorts/");
+      const all = [...content.document.querySelectorAll(isShort ? ${JSON.stringify(shorts)} : ${JSON.stringify(watch)})];
+      // the one on screen, as Shorts keeps neighbouring videos loaded
+      const img = all.find((i) => {
+        const r = i.getBoundingClientRect();
+        return r.width && r.bottom > 0 && r.top < content.innerHeight;
+      }) || all[0];
       sendAsyncMessage("${name}", img ? img.currentSrc || img.src : "");
     })()`;
     return new Promise((resolve) => {
