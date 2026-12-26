@@ -4,8 +4,8 @@
   "description": "A macOS Now Playing style sidebar media player for Zen Browser: artwork with a progress ring, pill seekbar, and Zen theme colors.",
   "readme": "https://raw.githubusercontent.com/Zain3967/zen-now-playing/main/README.md",
   "author": "Zain3967",
-  "version": "1.4.0",
-  "updatedAt": "2026-12-26T22:00:00Z",
+  "version": "1.4.1",
+  "updatedAt": "2026-12-26T22:30:00Z",
   "style": {
     "chrome": "chrome.css"
   },
