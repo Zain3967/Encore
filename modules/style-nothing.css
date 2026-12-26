@@ -6,30 +6,32 @@
 }
 
 #zen-media-controls-toolbar[zen-now-playing-style="nothing"] {
-  --zia-media-card-height: 76px;
-  --zia-media-card-height-open: 152px;
-  --zia-media-radius: 14px;
+  --zia-media-card-height: 92px;
+  --zia-media-card-height-open: 170px;
+  --zia-media-radius: 18px;
   --zen-now-playing-font: "Zen Now Playing Dot", monospace;
 
-  .zen-media-card.zen-media-card {
+    .zen-media-card.zen-media-card {
     /* colours are derived from the artwork */
     --zen-now-playing-ink: color-mix(in srgb, var(--zia-media-glow-a) 6%, white);
-    --zen-now-playing-shade: color-mix(in srgb, var(--zia-media-glow-a) 10%, black);
+    --zen-now-playing-shade: color-mix(in srgb, var(--zen-now-playing-ink) 10%, black);
     color: var(--zen-now-playing-ink) !important;
     background-color: var(--zen-now-playing-shade) !important;
-    padding: 12px 14px !important;
+    padding: 18px 20px !important;
     overflow: clip !important;
     font-family: var(--zen-now-playing-font);
     font-variation-settings: "ROND" 100;
 
-    /* faded artwork on the right */
+    /* small, dim artwork fading out from the top right corner */
     &::before {
-      inset: 0 0 0 40%;
+      inset: 0 0 auto 52%;
+      height: 100px;
       border-radius: 0 !important;
-      opacity: 0.4;
+      opacity: 0.3;
       background: var(--zen-now-playing-cover, none) center / cover no-repeat;
       filter: grayscale(1);
-      mask-image: linear-gradient(to right, transparent, black 70%);
+      mask-image: linear-gradient(to right, transparent, black 65%), linear-gradient(black 40%, transparent);
+      mask-composite: intersect;
     }
   }
 
@@ -49,16 +51,17 @@
     padding-inline: 0;
   }
 
-  .zen-media-card .zen-media-title {
+    .zen-media-card .zen-media-title {
     font-family: var(--zen-now-playing-font) !important;
-    font-size: 1.35em !important;
+    font-size: 1.2em !important;
     font-weight: 800 !important;
     text-transform: uppercase;
+    margin-top: 4px !important;
   }
 
   .zen-media-card .zen-media-artist {
     font-family: var(--zen-now-playing-font) !important;
-    font-size: 0.85em !important;
+    font-size: 0.8em !important;
     font-weight: 700 !important;
     text-transform: uppercase;
     color: var(--zen-now-playing-ink) !important;
@@ -121,15 +124,19 @@
       display: none;
     }
 
+    background-color: color-mix(in srgb, var(--zen-now-playing-ink) 8%, transparent) !important;
+
     &::after {
       content: "PLAY";
+      font-family: var(--zen-now-playing-font);
+      font-variation-settings: "ROND" 100;
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
     }
 
     &:hover {
-      background-color: color-mix(in srgb, var(--zen-now-playing-ink) 12%, transparent) !important;
+      background-color: color-mix(in srgb, var(--zen-now-playing-ink) 16%, transparent) !important;
     }
   }
 
@@ -148,14 +155,22 @@
   }
 
   .zen-media-card.zen-media-card :is(.zen-media-previoustrack-button, .zen-media-nexttrack-button).toolbarbutton-1 > .toolbarbutton-icon {
-    width: 38px !important;
-    height: 38px !important;
+    width: 36px !important;
+    height: 36px !important;
     padding: 11px !important;
     border-radius: 50% !important;
     corner-shape: round !important;
     background-color: var(--zen-now-playing-ink) !important;
-    color: var(--zen-now-playing-shade) !important;
-    fill: var(--zen-now-playing-shade) !important;
+    color: color-mix(in srgb, var(--zen-now-playing-shade) 55%, var(--zen-now-playing-ink)) !important;
+    fill: color-mix(in srgb, var(--zen-now-playing-shade) 55%, var(--zen-now-playing-ink)) !important;
+  }
+
+  /* thin outlined icons */
+  .zen-media-card.zen-media-card .zen-media-previoustrack-button.toolbarbutton-1 {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='context-fill' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M11.5 6v12L3 12zM21 6v12l-8.5-6z'/%3E%3C/svg%3E") !important;
+  }
+  .zen-media-card.zen-media-card .zen-media-nexttrack-button.toolbarbutton-1 {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='context-fill' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12.5 6v12l8.5-6zM3 6v12l8.5-6z'/%3E%3C/svg%3E") !important;
   }
 
   /* pin or picture-in-picture, top right */
@@ -175,7 +190,7 @@
   &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
     .zen-media-progress-bar {
       --progress-height: 3px;
-      margin-top: 10px !important;
+      margin-top: 20px !important;
       opacity: 1;
 
       &:hover {
@@ -186,7 +201,7 @@
     :is(.zen-media-playpause-button, .zen-media-previoustrack-button, .zen-media-nexttrack-button) {
       max-height: 40px !important;
       min-height: 38px;
-      margin-top: 10px !important;
+      margin-top: 18px !important;
     }
 
     :is(.zen-media-pip-button, .zen-now-playing-pin-button) {
