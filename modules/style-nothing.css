@@ -19,6 +19,7 @@
     background-color: var(--zen-now-playing-shade) !important;
     padding: 18px 20px !important;
     overflow: clip !important;
+    box-shadow: none !important;
     font-family: var(--zen-now-playing-font);
     font-variation-settings: "ROND" 100;
 
@@ -45,26 +46,27 @@
   }
 
   /* artist above title */
-  .zen-media-card .zen-media-info-vbox {
-    grid-area: 1 / 1;
+  .zen-media-card.zen-media-card .zen-media-info-vbox {
+    grid-area: 1 / 1 / 2 / -1;
     flex-direction: column-reverse;
-    padding-inline: 0;
+    padding-inline: 0 30px;
   }
 
-    .zen-media-card .zen-media-title {
+  .zen-media-card.zen-media-card :is(.zen-media-title, .zen-media-artist) {
     font-family: var(--zen-now-playing-font) !important;
-    font-size: 1.2em !important;
-    font-weight: 800 !important;
-    text-transform: uppercase;
-    margin-top: 4px !important;
-  }
-
-  .zen-media-card .zen-media-artist {
-    font-family: var(--zen-now-playing-font) !important;
-    font-size: 0.8em !important;
-    font-weight: 700 !important;
+    font-variation-settings: "ROND" 100 !important;
+    font-weight: 900 !important;
     text-transform: uppercase;
     color: var(--zen-now-playing-ink) !important;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-title {
+    font-size: 1.55em !important;
+    margin-top: 3px !important;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-artist {
+    font-size: 0.9em !important;
   }
 
   /* time on its own line, seekbar under it */
@@ -113,11 +115,11 @@
     grid-area: 3 / 1;
     justify-self: start;
     justify-content: center;
-    min-width: 92px;
+    min-width: 88px;
     border-radius: 999px !important;
     corner-shape: round !important;
     color: var(--zen-now-playing-ink) !important;
-    background-color: color-mix(in srgb, var(--zen-now-playing-ink) 8%, transparent) !important;
+    background-color: transparent !important;
 
     > .toolbarbutton-icon {
       display: none;
@@ -125,15 +127,14 @@
 
     &::after {
       content: "PLAY";
-      font-family: var(--zen-now-playing-font);
-      font-variation-settings: "ROND" 100;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-family: var(--zen-now-playing-font) !important;
+      font-variation-settings: "ROND" 100 !important;
+      font-size: 18px !important;
+      font-weight: 900 !important;
     }
 
     &:hover {
-      background-color: color-mix(in srgb, var(--zen-now-playing-ink) 16%, transparent) !important;
+      background-color: color-mix(in srgb, var(--zen-now-playing-ink) 12%, transparent) !important;
     }
   }
 
@@ -152,9 +153,9 @@
   }
 
   .zen-media-card.zen-media-card :is(.zen-media-previoustrack-button, .zen-media-nexttrack-button).toolbarbutton-1 > .toolbarbutton-icon {
-    width: 36px !important;
-    height: 36px !important;
-    padding: 11px !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 14px !important;
     border-radius: 50% !important;
     corner-shape: round !important;
     background-color: var(--zen-now-playing-ink) !important;
