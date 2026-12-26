@@ -6,9 +6,9 @@
 }
 
 #zen-media-controls-toolbar[zen-now-playing-style="nothing"] {
-  --zia-media-card-height: 92px;
-  --zia-media-card-height-open: 170px;
-  --zia-media-radius: 18px;
+  --zia-media-card-height: 64px;
+  --zia-media-card-height-open: 124px;
+  --zia-media-radius: 12.5px;
   --zen-now-playing-font: "Zen Now Playing Dot", monospace;
 
     .zen-media-card.zen-media-card {
@@ -17,7 +17,7 @@
     --zen-now-playing-shade: color-mix(in srgb, var(--zen-now-playing-ink) 10%, black);
     color: var(--zen-now-playing-ink) !important;
     background-color: var(--zen-now-playing-shade) !important;
-    padding: 18px 20px !important;
+    padding: 9px 12px !important;
     overflow: clip !important;
     box-shadow: none !important;
     font-family: var(--zen-now-playing-font);
@@ -26,7 +26,7 @@
     /* small, dim artwork fading out from the top right corner */
     &::before {
       inset: 0 0 auto 52%;
-      height: 100px;
+      height: 70px;
       border-radius: 0 !important;
       opacity: 0.3;
       background: var(--zen-now-playing-cover, none) center / cover no-repeat;
@@ -61,12 +61,12 @@
   }
 
   .zen-media-card.zen-media-card .zen-media-title {
-    font-size: 1.55em !important;
-    margin-top: 3px !important;
+    font-size: 1.1em !important;
+    margin: 0 !important;
   }
 
   .zen-media-card.zen-media-card .zen-media-artist {
-    font-size: 0.9em !important;
+    font-size: 0.75em !important;
   }
 
   /* time on its own line, seekbar under it */
@@ -74,7 +74,7 @@
     grid-area: 2 / 1 / 3 / -1;
     flex-wrap: wrap;
     height: auto !important;
-    margin: 2px 0 0 !important;
+    margin: 0 !important;
     padding: 0 !important;
     opacity: 1 !important;
     overflow: visible !important;
@@ -86,7 +86,7 @@
     opacity: 1;
     margin: 0 !important;
     font-family: var(--zen-now-playing-font);
-    font-size: 11px !important;
+    font-size: 9px !important;
     font-weight: 700;
     color: color-mix(in srgb, var(--zen-now-playing-ink) 55%, transparent) !important;
   }
@@ -115,7 +115,7 @@
     grid-area: 3 / 1;
     justify-self: start;
     justify-content: center;
-    min-width: 88px;
+    min-width: 64px;
     border-radius: 999px !important;
     corner-shape: round !important;
     color: var(--zen-now-playing-ink) !important;
@@ -129,7 +129,7 @@
       content: "PLAY";
       font-family: var(--zen-now-playing-font) !important;
       font-variation-settings: "ROND" 100 !important;
-      font-size: 18px !important;
+      font-size: 14px !important;
       font-weight: 900 !important;
     }
 
@@ -153,9 +153,9 @@
   }
 
   .zen-media-card.zen-media-card :is(.zen-media-previoustrack-button, .zen-media-nexttrack-button).toolbarbutton-1 > .toolbarbutton-icon {
-    width: 40px !important;
-    height: 40px !important;
-    padding: 14px !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 10px !important;
     border-radius: 50% !important;
     corner-shape: round !important;
     background-color: var(--zen-now-playing-ink) !important;
@@ -188,7 +188,7 @@
   &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
     .zen-media-progress-bar {
       --progress-height: 3px;
-      margin-top: 20px !important;
+      margin-top: 8px !important;
       opacity: 1;
 
       &:hover {
@@ -197,9 +197,9 @@
     }
 
     :is(.zen-media-playpause-button, .zen-media-previoustrack-button, .zen-media-nexttrack-button) {
-      max-height: 40px !important;
-      min-height: 38px;
-      margin-top: 18px !important;
+      max-height: 30px !important;
+      min-height: 30px;
+      margin-top: 8px !important;
     }
 
     :is(.zen-media-pip-button, .zen-now-playing-pin-button) {
