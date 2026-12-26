@@ -1,0 +1,31 @@
+/* Pin button: takes the picture-in-picture button's place. State comes from scripts/pin.uc.js */
+#zen-media-controls-toolbar {
+  .zen-media-card .zen-now-playing-pin-button.toolbarbutton-1 {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    list-style-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22context-fill%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204h6l-1%206%204%204H6l4-4z%22/%3E%3Cpath%20d%3D%22M12%2014v7%22/%3E%3C/svg%3E") !important;
+  }
+
+  &[zen-now-playing-pinned] .zen-media-card .zen-now-playing-pin-button.toolbarbutton-1 {
+    list-style-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22context-fill%22%20stroke%3D%22context-fill%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204h6l-1%206%204%204H6l4-4z%22/%3E%3Cpath%20d%3D%22M12%2014v7%22/%3E%3C/svg%3E") !important;
+  }
+
+  &[zen-now-playing-pin-button] .zen-media-card .zen-media-pip-button {
+    display: none !important;
+  }
+
+  /* keep the open card off the bottom tabs. margin-top moves the layout, which is
+     needed here so the tabs actually make room */
+  transition: margin-top 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &[zen-now-playing-pinned]:has(.zen-media-card:not([hidden])) {
+    margin-top: calc(var(--zia-media-card-height-open) - var(--zia-media-card-height)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #zen-media-controls-toolbar {
+    transition: none;
+  }
+}
