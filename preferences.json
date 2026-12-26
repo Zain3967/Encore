@@ -34,7 +34,8 @@
     "defaultValue": "default",
     "options": [
       { "label": "Default", "value": "default" },
-      { "label": "Material 3 Expressive", "value": "material" }
+      { "label": "Material 3 Expressive", "value": "material" },
+      { "label": "Nothing", "value": "nothing" }
     ]
   },
   {
