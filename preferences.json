@@ -1,0 +1,34 @@
+[
+  {
+    "type": "separator",
+    "label": "Player"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-keep-with-pip",
+    "label": "Keep the player visible during picture-in-picture",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-hide-emoji",
+    "label": "Remove emoji from titles and artist names",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-soundbars-always-move",
+    "label": "Animate sound bars even when reduced motion is on",
+    "defaultValue": false
+  },
+  {
+    "type": "separator",
+    "label": "Pin"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-pin-button",
+    "label": "Replace the picture-in-picture button with a pin button",
+    "defaultValue": false
+  }
+]
