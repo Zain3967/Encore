@@ -635,6 +635,101 @@
     return true;
   }
 
+  const YOUTUBE_AVATAR_PREF = "zen-now-playing-youtube-channel-picture";
+  const youTubeAvatars = new Map(); // video id -> picture URL
+  let avatarRequest = 0;
+
+  function youTubeVideo(browser) {
+    try {
+      const url = new URL(browser.currentURI.spec);
+      if (!/^(www\.|m\.)?youtube\.com$/.test(url.hostname)) {
+        return "";
+      }
+      return url.searchParams.get("v") || url.pathname.match(/^\/(?:shorts|live)\/([\w-]+)/)?.[1] || "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  // reads the channel picture out of the page; "" if there's none
+  function askYouTubeAvatar(browser) {
+    const mm = browser.messageManager;
+    const name = `zen-now-playing-avatar-${++avatarRequest}`;
+    const selector = [
+      "ytd-watch-metadata #owner #avatar img",
+      "ytd-video-owner-renderer #avatar img",
+      "#owner #avatar img",
+      "ytd-reel-video-renderer[is-active] #avatar img",
+      "ytd-reel-video-renderer[is-active] yt-decorated-avatar-view-model img",
+      "ytd-reel-video-renderer[is-active] reel-channel-bar-view-model img",
+    ].join(", ");
+    const script = `(() => {
+      const img = content.document.querySelector(${JSON.stringify(selector)});
+      sendAsyncMessage("${name}", img ? img.currentSrc || img.src : "");
+    })()`;
+    return new Promise((resolve) => {
+      const done = (src) => {
+        clearTimeout(timer);
+        mm.removeMessageListener(name, got);
+        // ask for a sharper size than the page uses
+        resolve(/^https:\/\//.test(src) ? src.replace(/=s\d+(?=-)/, "=s176") : "");
+      };
+      const got = (message) => done(message.data);
+      const timer = setTimeout(() => done(""), 2000);
+      mm.addMessageListener(name, got);
+      mm.loadFrameScript("data:," + encodeURIComponent(script), false);
+    });
+  }
+
+  // asks a few times: right after a video change the page can still show the last channel
+  async function loadYouTubeAvatar(card, video) {
+    try {
+      for (const wait of [0, 1500, 3000]) {
+        await new Promise((resolve) => setTimeout(resolve, wait));
+        if (disposed || youTubeVideo(card.browser) !== video) {
+          break;
+        }
+        const pic = await askYouTubeAvatar(card.browser);
+        if (!disposed && pic && youTubeVideo(card.browser) === video && pic !== youTubeAvatars.get(video)) {
+          youTubeAvatars.set(video, pic);
+          card.updateIcon();
+        }
+      }
+    } catch (err) {
+      noteError("channel picture", err);
+    }
+    // nothing found: forget it, so a later update tries again
+    if (!youTubeAvatars.get(video)) {
+      youTubeAvatars.delete(video);
+    }
+  }
+
+  // the cached picture, or "" (thumbnail stays) while it's being fetched
+  function youTubeAvatar(card) {
+    if (!Services.prefs.getBoolPref(YOUTUBE_AVATAR_PREF, false)) {
+      return "";
+    }
+    const video = youTubeVideo(card.browser);
+    if (!video) {
+      return "";
+    }
+    if (!youTubeAvatars.has(video)) {
+      youTubeAvatars.set(video, "");
+      loadYouTubeAvatar(card, video);
+    }
+    return youTubeAvatars.get(video) || "";
+  }
+
+  function refreshYouTubeAvatars() {
+    for (const element of document.querySelectorAll("#zen-media-controls-toolbar .zen-media-card")) {
+      try {
+        element.__ziaCard?.updateIcon();
+      } catch (err) {
+        noteError("channel picture", err);
+      }
+    }
+  }
+  
   function dressCardIcon(card) {
     if (card.element && card.element.__ziaCard !== card) {
       card.element.__ziaCard = card;
@@ -650,6 +745,7 @@
     if (!button) {
       return;
     }
+    art = youTubeAvatar(card) || art;
     ensureRing(button);
     if (art) {
       const previous = button.getAttribute("zia-art");
@@ -751,6 +847,7 @@
     onDispose(() => cancelAnimationFrame(frame));
     refresh();
     watchPrefs(HIDE_EMOJI_PREF, redropCardEmoji);
+    watchPrefs(YOUTUBE_AVATAR_PREF, refreshYouTubeAvatars);
     watchPrefs(SOUND_BARS_ALWAYS_PREF, () => {
       for (const element of toolbar.querySelectorAll(".zen-media-card")) {
         applyCardSoundBars(element);
