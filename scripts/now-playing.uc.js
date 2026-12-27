@@ -759,6 +759,12 @@
     } else {
       card.element.style.removeProperty("--zen-now-playing-cover");
     }
+    const siteIcon = card.browser && gBrowser.getTabForBrowser(card.browser)?.getAttribute("image");
+    if (siteIcon) {
+      card.element.style.setProperty("--zen-now-playing-site", `url("${siteIcon.replace(/"/g, "%22")}")`);
+    } else {
+      card.element.style.removeProperty("--zen-now-playing-site");
+    }
     ensureRing(button);
     if (art) {
       const previous = button.getAttribute("zia-art");
@@ -910,6 +916,7 @@
         element.style.removeProperty(`--zia-sound-${name}`);
       }
       element.style.removeProperty("--zen-now-playing-cover");
+      element.style.removeProperty("--zen-now-playing-site");
       element.style.removeProperty("--zen-now-playing-progress");
       delete element.__ziaArtUrl;
       delete element.__ziaColors;
