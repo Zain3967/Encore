@@ -19,24 +19,65 @@
     "type": "checkbox",
     "property": "zen-now-playing-soundbars-always-move",
     "label": "Animate sound bars even when reduced motion is on",
-    "defaultValue": false
+    "defaultValue": false,
+    "conditions": [
+      {
+        "not": {
+          "property": "zen-now-playing-style",
+          "value": "material"
+        }
+      },
+      {
+        "not": {
+          "property": "zen-now-playing-style",
+          "value": "nothing"
+        }
+      },
+      {
+        "not": {
+          "property": "zen-now-playing-style",
+          "value": "oneui"
+        }
+      }
+    ],
+    "operator": "AND"
   },
   {
     "type": "checkbox",
     "property": "zen-now-playing-youtube-channel-picture",
     "label": "Show the YouTube channel picture instead of the thumbnail",
-    "defaultValue": false
+    "defaultValue": false,
+    "conditions": [
+      {
+        "not": {
+          "property": "zen-now-playing-style",
+          "value": "nothing"
+        }
+      }
+    ]
   },
-    {
+  {
     "type": "dropdown",
     "property": "zen-now-playing-style",
     "label": "Player style",
     "defaultValue": "default",
     "options": [
-      { "label": "Default", "value": "default" },
-      { "label": "Material 3 Expressive", "value": "material" },
-      { "label": "Nothing", "value": "nothing" },
-      { "label": "Samsung One UI", "value": "oneui" }
+      {
+        "label": "Default",
+        "value": "default"
+      },
+      {
+        "label": "Material 3 Expressive",
+        "value": "material"
+      },
+      {
+        "label": "Nothing",
+        "value": "nothing"
+      },
+      {
+        "label": "Samsung One UI",
+        "value": "oneui"
+      }
     ]
   },
   {
@@ -45,31 +86,44 @@
     "label": "Seekbar shape",
     "defaultValue": "wavy",
     "options": [
-      { "label": "Wavy", "value": "wavy" },
-      { "label": "Straight", "value": "straight" }
+      {
+        "label": "Wavy",
+        "value": "wavy"
+      },
+      {
+        "label": "Straight",
+        "value": "straight"
+      }
     ],
-    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "material" } }]
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "material"
+        }
+      }
+    ]
   },
   {
     "type": "string",
-    "property": "zen-now-playing-material-blur",
-    "label": "Background blur in pixels (0 to 60)",
-    "placeholder": "18",
-    "defaultValue": "18",
-    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "material" } }]
-  },
-    {
-    "type": "dropdown",
-    "property": "zen-now-playing-oneui-blur",
-    "label": "One UI background blur",
-    "defaultValue": "off",
-    "options": [
-      { "label": "Off", "value": "off" },
-      { "label": "Light", "value": "light" },
-      { "label": "Medium", "value": "medium" },
-      { "label": "Strong", "value": "strong" }
-    ],
-    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "oneui" } }]
+    "property": "zen-now-playing-blur",
+    "label": "Background blur in pixels (0 to 60, blank for the style default)",
+    "placeholder": "Style default",
+    "defaultValue": "",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "material"
+        }
+      },
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "oneui"
+        }
+      }
+    ]
   },
   {
     "type": "separator",
