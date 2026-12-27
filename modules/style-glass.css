@@ -1,15 +1,21 @@
 /* Liquid Glass style. The attributes come from scripts/style.uc.js */
 #zen-media-controls-toolbar[zen-now-playing-style="glass"] {
   --zia-media-card-height: 64px;
-  --zia-media-card-height-open: 124px;
-  --zia-media-radius: 16px;
-  --zen-now-playing-art-open: 92px; /* lower this if your sidebar is narrow */
-  --zen-now-playing-art-radius: 10px;
+  --zia-media-card-height-open: 100px;
+  --zia-media-radius: 14px;
+  --zen-now-playing-art-open: 84px; /* lower this if your sidebar is narrow */
+  --zen-now-playing-art-radius: 13px;
   --zen-now-playing-ease: cubic-bezier(0.25, 1, 0.5, 1);
 
   .zen-media-card.zen-media-card {
     --zen-now-playing-gap: 0px;
+    --zen-now-playing-speaker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z'/%3E%3C/svg%3E");
+    padding: 8px !important;
     overflow: clip !important;
+
+    &[muted] {
+      --zen-now-playing-speaker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 10.4L16.4 9l2.1 2.1L20.6 9l1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z'/%3E%3C/svg%3E");
+    }
   }
 
   /* art | gap | mute | previous | play | next | pip or pin */
@@ -126,16 +132,21 @@
     grid-column: 7;
   }
 
-  /* open: on hover, or the front card while pinned */
+    /* open: on hover, or the front card while pinned */
   &:hover .zen-media-card.zen-media-card,
   &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
     --zia-media-ring-size: var(--zen-now-playing-art-open);
     --zia-media-art-size: var(--zen-now-playing-art-open);
-    --zen-now-playing-gap: 10px;
+    --zen-now-playing-gap: 9px;
+
+    .zen-media-main-vbox {
+      grid-template-rows: 1fr auto auto;
+      align-content: stretch;
+    }
 
     .zen-media-focus-button {
       grid-area: 1 / 1 / 4 / 2;
-      filter: drop-shadow(0 4px 8px color-mix(in srgb, black 35%, transparent));
+      filter: drop-shadow(0 3px 6px color-mix(in srgb, black 35%, transparent));
 
       .zia-ring {
         opacity: 0;
@@ -148,56 +159,101 @@
       }
     }
 
+    /* one centred title above the seekbar, as in the reference */
     .zen-media-info-vbox {
       grid-column: 3 / -1;
+      align-self: end;
       padding-inline: 0;
       text-align: center;
     }
 
+    .zen-media-artist {
+      display: none !important;
+    }
+
+    .zen-media-title {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+    }
+
+    /* site icon in the top right corner */
+    &[style*="--zen-now-playing-site"] .zen-media-main-vbox::after {
+      content: "";
+      grid-area: 1 / 7;
+      justify-self: end;
+      align-self: start;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+      background:
+        var(--zen-now-playing-site) center / 11px no-repeat,
+        color-mix(in srgb, black 35%, transparent);
+    }
+
     .zen-media-progress-hbox {
-      height: 24px !important;
-      margin: 3px 0 0 !important;
+      height: 20px !important;
+      margin: 2px 0 0 !important;
     }
 
     .zen-media-progress-bar {
       --progress-height: 4px;
 
       &:hover {
-        --progress-height: 7px;
+        --progress-height: 6px;
       }
     }
 
-    :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button) {
-      margin-top: 2px !important;
+    :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button, .zen-media-mute-button) {
+      margin-top: 1px !important;
+
+      > .toolbarbutton-icon {
+        width: 22px !important;
+        height: 22px !important;
+        padding: 4px !important;
+      }
     }
 
     /* speaker icon while open, the sound bars stay when collapsed */
     .zen-media-mute-button {
       grid-area: 3 / 3;
       justify-self: center;
-      margin-top: 2px !important;
-      list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z'/%3E%3C/svg%3E") !important;
+      list-style-image: var(--zen-now-playing-speaker) !important;
 
       > .toolbarbutton-icon {
-        width: 24px !important;
-        height: 24px !important;
-        padding: 5px !important;
         border-radius: 999px !important;
         corner-shape: round !important;
       }
     }
 
-    &[muted] .zen-media-mute-button {
-      list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 10.4L16.4 9l2.1 2.1L20.6 9l1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z'/%3E%3C/svg%3E") !important;
-    }
-
     /* the artwork shrinks a little while paused */
     &:not(.playing) .zen-media-focus-button :is(image, .toolbarbutton-icon) {
-      scale: 0.9;
+      scale: 0.92;
     }
   }
 
-  /* background: blurred artwork, white text and icons */
+  /* collapsed, with controls in place of the title */
+  &[zen-now-playing-glass-collapsed="controls"]:not(:hover, [zen-now-playing-pinned]) .zen-media-card.zen-media-card {
+    .zen-media-info-vbox {
+      display: none !important;
+    }
+
+    :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
+      grid-row: 1;
+      max-height: 30px !important;
+      opacity: 1 !important;
+      translate: 0 0;
+      pointer-events: auto;
+    }
+
+    .zen-media-mute-button {
+      grid-area: 1 / 3;
+      justify-self: center;
+      list-style-image: var(--zen-now-playing-speaker) !important;
+    }
+  }
+
+   /* background: blurred artwork, white text and icons */
   &[zen-now-playing-glass-background="artwork"] {
     .zen-media-card.zen-media-card {
       --zen-now-playing-accent: color-mix(in srgb, var(--zia-media-glow-a) 70%, white);
@@ -206,12 +262,12 @@
       background-color: var(--zen-now-playing-shade) !important;
 
       &::before {
-        inset: calc(-2 * var(--zen-now-playing-backdrop-blur, 24px));
+        inset: calc(-2 * var(--zen-now-playing-backdrop-blur, 40px));
         border-radius: 0 !important;
-        filter: blur(var(--zen-now-playing-backdrop-blur, 24px)) saturate(1.3);
+        filter: blur(var(--zen-now-playing-backdrop-blur, 40px)) saturate(1.4);
         opacity: 1;
         background:
-          linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 45%, transparent) 0 0),
+          linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 35%, transparent) 0 0),
           var(--zen-now-playing-cover, none) center / cover no-repeat;
         transition: scale 0.6s var(--zen-now-playing-ease);
       }
@@ -222,6 +278,11 @@
 
       :is(.zen-media-title, .zen-media-current-time, .zen-media-duration, .toolbarbutton-1) {
         color: white !important;
+      }
+
+      .toolbarbutton-1 > .toolbarbutton-icon {
+        color: white !important;
+        fill: white !important;
       }
 
       .zen-media-artist {
