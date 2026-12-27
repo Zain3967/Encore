@@ -220,6 +220,7 @@
   
   /* open: on hover, or the front card while pinned */
   &:hover .zen-media-card.zen-media-card,
+  &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
     .zen-media-focus-button {
       height: 18px !important;
       opacity: 1;
@@ -240,4 +241,5 @@
       max-height: 26px !important;
       margin-top: 0 !important;
     }
+  }
 }
