@@ -4,7 +4,7 @@
   "description": "Your music, front and center. Five looks for Zen's sidebar player.",
   "readme": "https://raw.githubusercontent.com/Zain3967/zen-now-playing/main/README.md",
   "author": "Zain3967",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "updatedAt": "2026-12-27T18:00:00Z",
   "style": {
     "chrome": "chrome.css"
