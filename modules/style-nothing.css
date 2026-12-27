@@ -262,7 +262,7 @@
   /* open: on hover, or the front card while pinned */
   &:hover .zen-media-card.zen-media-card,
   &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
-       .zen-media-main-vbox {
+    .zen-media-main-vbox {
       align-content: space-between;
     }
     .zen-media-progress-bar {
