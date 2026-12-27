@@ -190,28 +190,11 @@
     "operator": "OR"
   },
   {
-    "type": "dropdown",
+    "type": "string",
     "property": "zen-now-playing-dim",
-    "label": "Dim the background",
-    "defaultValue": "off",
-    "options": [
-      {
-        "label": "Off",
-        "value": "off"
-      },
-      {
-        "label": "Low",
-        "value": "low"
-      },
-      {
-        "label": "Medium",
-        "value": "medium"
-      },
-      {
-        "label": "High",
-        "value": "high"
-      }
-    ],
+    "label": "Dim the background in percent (0 to 90, blank for none)",
+    "placeholder": "0",
+    "defaultValue": "",
     "conditions": [
       {
         "conditions": [
