@@ -114,8 +114,8 @@
   "label": "Background",
   "defaultValue": "artwork",
   "options": [
-    { "label": "Blurred artwork", "value": "artwork" },
-    { "label": "Solid theme color", "value": "zen" }
+{ "label": "Artwork", "value": "artwork" },
+{ "label": "Theme color", "value": "zen" }
   ],
   "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "glass" } }]
 },
@@ -133,6 +133,17 @@
     { "if": { "property": "zen-now-playing-glass-background", "value": "artwork" } }
   ],
   "operator": "AND"
+},
+  {
+  "type": "dropdown",
+  "property": "zen-now-playing-glass-collapsed",
+  "label": "Collapsed card shows",
+  "defaultValue": "title",
+  "options": [
+    { "label": "Title", "value": "title" },
+    { "label": "Controls", "value": "controls" }
+  ],
+  "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "glass" } }]
 },
   {
     "type": "string",
