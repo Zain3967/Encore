@@ -17,6 +17,7 @@
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]) > #zen-now-playing-nothing-red-pill,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-nothing-controls-only,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-nothing-red-pill,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="glass"]) > #zen-now-playing-nothing-red-pill,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-youtube-channel-picture,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]) > #zen-now-playing-soundbars-always-move,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-soundbars-always-move,
