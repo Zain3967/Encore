@@ -77,6 +77,10 @@
       {
         "label": "Samsung One UI",
         "value": "oneui"
+      },
+      { 
+        "label": "Liquid Glass", 
+        "value": "glass" 
       }
     ]
   },
@@ -105,25 +109,43 @@
     ]
   },
   {
+  "type": "dropdown",
+  "property": "zen-now-playing-glass-background",
+  "label": "Background",
+  "defaultValue": "artwork",
+  "options": [
+    { "label": "Blurred artwork", "value": "artwork" },
+    { "label": "Solid theme color", "value": "zen" }
+  ],
+  "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "glass" } }]
+},
+{
+  "type": "dropdown",
+  "property": "zen-now-playing-glass-seekbar",
+  "label": "Seekbar color",
+  "defaultValue": "artwork",
+  "options": [
+    { "label": "Artwork color", "value": "artwork" },
+    { "label": "White", "value": "white" }
+  ],
+  "conditions": [
+    { "if": { "property": "zen-now-playing-style", "value": "glass" } },
+    { "if": { "property": "zen-now-playing-glass-background", "value": "artwork" } }
+  ],
+  "operator": "AND"
+},
+  {
     "type": "string",
     "property": "zen-now-playing-blur",
     "label": "Background blur in pixels (0 to 60, blank for the style default)",
     "placeholder": "Style default",
     "defaultValue": "",
-    "conditions": [
-      {
-        "if": {
-          "property": "zen-now-playing-style",
-          "value": "material"
-        }
-      },
-      {
-        "if": {
-          "property": "zen-now-playing-style",
-          "value": "oneui"
-        }
-      }
-    ]
+"conditions": [
+  { "if": { "property": "zen-now-playing-style", "value": "material" } },
+  { "if": { "property": "zen-now-playing-style", "value": "oneui" } },
+  { "if": { "property": "zen-now-playing-style", "value": "glass" } }
+],
+"operator": "OR"
   },
   {
     "type": "checkbox",
