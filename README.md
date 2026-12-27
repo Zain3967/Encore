@@ -2,7 +2,7 @@
 
 # Encore
 
-**A sidebar media player for Zen Browser, in four styles.**
+**A sidebar media player for Zen Browser, in five styles.**
 
 <a href="https://zen-browser.app"><img src="assets/made-for-zen.png" alt="Made for Zen Browser" width="180"></a>
 
@@ -20,6 +20,7 @@
 | Material 3 Expressive | Full artwork background with a wavy or straight seekbar |
 | Nothing | Monochrome dot-matrix design with a dotted seekbar |
 | Samsung One UI | Artwork background with animated seekbar waves |
+| Liquid Glass | Large artwork with glass edges, over blurred artwork or a solid theme color |
 
 ## Features
 
