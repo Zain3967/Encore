@@ -253,18 +253,6 @@
     }
   }
 
-   /* red play button while paused (shared with the Nothing style) */
-  &[zen-now-playing-nothing-red-pill] .zen-media-card.zen-media-card:not(.playing) .zen-media-playpause-button.toolbarbutton-1 > .toolbarbutton-icon {
-    width: 30px !important;
-    background-color: #d71921 !important;
-    color: white !important;
-    fill: white !important;
-
-    &:hover {
-      filter: brightness(1.15);
-    }
-  }
-
   /* background: blurred artwork, white text and icons */
   &[zen-now-playing-glass-background="artwork"] {
     .zen-media-card.zen-media-card {
