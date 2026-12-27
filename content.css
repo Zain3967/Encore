@@ -21,6 +21,12 @@
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-youtube-channel-picture,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]) > #zen-now-playing-soundbars-always-move,
 .sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-soundbars-always-move,
-.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-soundbars-always-move {
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-soundbars-always-move,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist:not([value="material"])) > #zen-now-playing-material-colors,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="default"]) > #zen-now-playing-dim,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-dim,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="glass"]):has(#zen-now-playing-glass-background menulist[value="zen"]) > #zen-now-playing-dim,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]):has(#zen-now-playing-material-colors menulist[value="zen"]) > #zen-now-playing-dim,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]):has(#zen-now-playing-material-colors menulist[value="zen"]) > #zen-now-playing-blur {
   display: none !important;
 }
