@@ -10,7 +10,6 @@
     const GLASS = ["zen-now-playing-glass-background", "zen-now-playing-glass-seekbar"];
   const COLORS = "zen-now-playing-material-colors";
   const DIM = "zen-now-playing-dim";
-  const DIM_AMOUNTS = { low: "20%", medium: "40%", high: "60%" };
   const PREFS = [STYLE, SEEKBAR, BLUR, COLORS, DIM, ...GLASS, ...FLAGS];
   let waiting = false;
 
@@ -26,7 +25,8 @@
     bar.setAttribute("zen-now-playing-seekbar", read(SEEKBAR, "wavy"));
     GLASS.forEach((name) => bar.setAttribute(name, read(name, "artwork")));
     bar.setAttribute(COLORS, read(COLORS, "artwork"));
-    bar.style.setProperty("--zen-now-playing-dim-amount", DIM_AMOUNTS[read(DIM, "off")] || "0%");
+    const dim = parseFloat(read(DIM, ""));
+    bar.style.setProperty("--zen-now-playing-dim-amount", `${Number.isFinite(dim) ? Math.min(90, Math.max(0, dim)) : 0}%`);
         for (const name of FLAGS) {
     bar.toggleAttribute(name, Services.prefs.getBoolPref(name, name.endsWith("red-pill")));
     }
