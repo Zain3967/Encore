@@ -1,7 +1,214 @@
 [
   {
     "type": "separator",
-    "label": "Player"
+    "label": "Style"
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-now-playing-style",
+    "label": "Player style",
+    "defaultValue": "default",
+    "options": [
+      {
+        "label": "Default",
+        "value": "default"
+      },
+      {
+        "label": "Material 3 Expressive",
+        "value": "material"
+      },
+      {
+        "label": "Nothing",
+        "value": "nothing"
+      },
+      {
+        "label": "Samsung One UI",
+        "value": "oneui"
+      },
+      {
+        "label": "Liquid Glass",
+        "value": "glass"
+      }
+    ]
+  },
+  {
+    "type": "separator",
+    "label": "Appearance",
+    "id": "zen-now-playing-appearance-heading"
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-now-playing-material-seekbar",
+    "label": "Seekbar shape",
+    "defaultValue": "wavy",
+    "options": [
+      {
+        "label": "Wavy",
+        "value": "wavy"
+      },
+      {
+        "label": "Straight",
+        "value": "straight"
+      }
+    ],
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "material"
+        }
+      }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-now-playing-glass-background",
+    "label": "Background",
+    "defaultValue": "artwork",
+    "options": [
+      {
+        "label": "Artwork",
+        "value": "artwork"
+      },
+      {
+        "label": "Theme color",
+        "value": "zen"
+      }
+    ],
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "glass"
+        }
+      }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-now-playing-glass-seekbar",
+    "label": "Seekbar color",
+    "defaultValue": "artwork",
+    "options": [
+      {
+        "label": "Artwork color",
+        "value": "artwork"
+      },
+      {
+        "label": "White",
+        "value": "white"
+      }
+    ],
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "glass"
+        }
+      },
+      {
+        "if": {
+          "property": "zen-now-playing-glass-background",
+          "value": "artwork"
+        }
+      }
+    ],
+    "operator": "AND"
+  },
+  {
+    "type": "string",
+    "property": "zen-now-playing-blur",
+    "label": "Background blur in pixels (0 to 60, blank for the style default)",
+    "placeholder": "Style default",
+    "defaultValue": "",
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "material"
+        }
+      },
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "oneui"
+        }
+      },
+      {
+        "conditions": [
+          {
+            "if": {
+              "property": "zen-now-playing-style",
+              "value": "glass"
+            }
+          },
+          {
+            "if": {
+              "property": "zen-now-playing-glass-background",
+              "value": "artwork"
+            }
+          }
+        ],
+        "operator": "AND"
+      }
+    ],
+    "operator": "OR"
+  },
+  {
+    "type": "separator",
+    "label": "Controls"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-nothing-controls-only",
+    "label": "Show only controls when collapsed",
+    "defaultValue": false,
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "nothing"
+        }
+      },
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "glass"
+        }
+      }
+    ],
+    "operator": "OR"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-nothing-red-pill",
+    "label": "Red play button when paused",
+    "defaultValue": true,
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "nothing"
+        }
+      },
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "glass"
+        }
+      }
+    ],
+    "operator": "OR"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-pin-button",
+    "label": "Replace the picture-in-picture button with a pin button",
+    "defaultValue": false
+  },
+  {
+    "type": "separator",
+    "label": "Behavior"
   },
   {
     "type": "checkbox",
@@ -14,6 +221,20 @@
     "property": "zen-now-playing-hide-emoji",
     "label": "Remove emoji from titles and artist names",
     "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-youtube-channel-picture",
+    "label": "Show the YouTube channel picture instead of the thumbnail",
+    "defaultValue": false,
+    "conditions": [
+      {
+        "not": {
+          "property": "zen-now-playing-style",
+          "value": "nothing"
+        }
+      }
+    ]
   },
   {
     "type": "checkbox",
@@ -41,145 +262,5 @@
       }
     ],
     "operator": "AND"
-  },
-  {
-    "type": "checkbox",
-    "property": "zen-now-playing-youtube-channel-picture",
-    "label": "Show the YouTube channel picture instead of the thumbnail",
-    "defaultValue": false,
-    "conditions": [
-      {
-        "not": {
-          "property": "zen-now-playing-style",
-          "value": "nothing"
-        }
-      }
-    ]
-  },
-  {
-    "type": "dropdown",
-    "property": "zen-now-playing-style",
-    "label": "Player style",
-    "defaultValue": "default",
-    "options": [
-      {
-        "label": "Default",
-        "value": "default"
-      },
-      {
-        "label": "Material 3 Expressive",
-        "value": "material"
-      },
-      {
-        "label": "Nothing",
-        "value": "nothing"
-      },
-      {
-        "label": "Samsung One UI",
-        "value": "oneui"
-      },
-      { 
-        "label": "Liquid Glass", 
-        "value": "glass" 
-      }
-    ]
-  },
-  {
-    "type": "dropdown",
-    "property": "zen-now-playing-material-seekbar",
-    "label": "Seekbar shape",
-    "defaultValue": "wavy",
-    "options": [
-      {
-        "label": "Wavy",
-        "value": "wavy"
-      },
-      {
-        "label": "Straight",
-        "value": "straight"
-      }
-    ],
-    "conditions": [
-      {
-        "if": {
-          "property": "zen-now-playing-style",
-          "value": "material"
-        }
-      }
-    ]
-  },
-  {
-  "type": "dropdown",
-  "property": "zen-now-playing-glass-background",
-  "label": "Background",
-  "defaultValue": "artwork",
-  "options": [
-{ "label": "Artwork", "value": "artwork" },
-{ "label": "Theme color", "value": "zen" }
-  ],
-  "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "glass" } }]
-},
-{
-  "type": "dropdown",
-  "property": "zen-now-playing-glass-seekbar",
-  "label": "Seekbar color",
-  "defaultValue": "artwork",
-  "options": [
-    { "label": "Artwork color", "value": "artwork" },
-    { "label": "White", "value": "white" }
-  ],
-  "conditions": [
-    { "if": { "property": "zen-now-playing-style", "value": "glass" } },
-    { "if": { "property": "zen-now-playing-glass-background", "value": "artwork" } }
-  ],
-  "operator": "AND"
-},
-  {
-  "type": "dropdown",
-  "property": "zen-now-playing-glass-collapsed",
-  "label": "Collapsed card shows",
-  "defaultValue": "title",
-  "options": [
-    { "label": "Title", "value": "title" },
-    { "label": "Controls", "value": "controls" }
-  ],
-  "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "glass" } }]
-},
-  {
-    "type": "string",
-    "property": "zen-now-playing-blur",
-    "label": "Background blur in pixels (0 to 60, blank for the style default)",
-    "placeholder": "Style default",
-    "defaultValue": "",
-"conditions": [
-  { "if": { "property": "zen-now-playing-style", "value": "material" } },
-  { "if": { "property": "zen-now-playing-style", "value": "oneui" } },
-  { "if": { "property": "zen-now-playing-style", "value": "glass" } }
-],
-"operator": "OR"
-  },
-  {
-    "type": "checkbox",
-    "property": "zen-now-playing-nothing-controls-only",
-    "label": "Show only controls when collapsed",
-    "defaultValue": false,
-    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "nothing" } }]
-  },
-  {
-    "type": "checkbox",
-    "property": "zen-now-playing-nothing-red-pill",
-    "label": "Red pill when paused",
-    "defaultValue": true,
-    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "nothing" } }]
-  },
-  {
-    "type": "separator",
-    "label": "Pin"
-  },
-  {
-    "type": "checkbox",
-    "property": "zen-now-playing-pin-button",
-    "label": "Replace the picture-in-picture button with a pin button",
-    "defaultValue": false
   }
 ]
