@@ -1,0 +1,208 @@
+/* Samsung One UI inspired style. The style attribute comes from scripts/style.uc.js */
+#zen-media-controls-toolbar[zen-now-playing-style="oneui"] {
+  --zia-media-card-height: 64px;
+  --zia-media-card-height-open: 124px;
+  --zia-media-radius: 16px;
+  --zia-media-ring-size: 18px;
+  --zia-media-art-size: 16px;
+  --zen-now-playing-ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  .zen-media-card.zen-media-card {
+    /* colours are derived from the artwork */
+    --zen-now-playing-accent: color-mix(in srgb, var(--zia-media-glow-a) 40%, white);
+    --zen-now-playing-ink: color-mix(in srgb, var(--zia-media-glow-a) 6%, white);
+    --zen-now-playing-shade: color-mix(in srgb, var(--zia-media-glow-a) 30%, black);
+    color: var(--zen-now-playing-ink) !important;
+    background-color: var(--zen-now-playing-shade) !important;
+    padding: 9px 12px !important;
+    overflow: clip !important;
+
+    &::before {
+      inset: 0;
+      opacity: 1;
+      background:
+        linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 68%, transparent) 0 0),
+        var(--zen-now-playing-cover, none) center / cover no-repeat;
+    }
+  }
+
+  .zen-media-main-vbox {
+    grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 14px;
+  }
+
+  .zen-media-card :is(.zen-media-mute-button, .zen-media-close-button),
+  .zen-media-card .zen-media-focus-button .zia-ring {
+    display: none !important;
+  }
+
+  /* top row: tab icon and pin or picture-in-picture */
+  .zen-media-card.zen-media-card .zen-media-focus-button {
+    grid-area: 1 / 1;
+    justify-self: start;
+    height: 0 !important;
+    opacity: 0;
+
+    > .toolbarbutton-icon,
+    image {
+      border-radius: 50% !important;
+      corner-shape: round !important;
+      clip-path: inset(0 round 50%);
+    }
+  }
+
+  .zen-media-card.zen-media-card :is(.zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
+    grid-area: 1 / 4 / 2 / -1;
+    justify-self: end;
+
+    > .toolbarbutton-icon {
+      width: 30px !important;
+      height: 18px !important;
+      padding: 2px 8px !important;
+      border-radius: 999px !important;
+      corner-shape: round !important;
+      background-color: color-mix(in srgb, black 30%, transparent) !important;
+    }
+  }
+
+  .zen-media-card.zen-media-card .zen-media-info-vbox {
+    grid-area: 2 / 1 / 3 / -1;
+    padding-inline: 0;
+    gap: 0;
+  }
+
+  .zen-media-card.zen-media-card :is(.zen-media-title, .zen-media-artist) {
+    color: var(--zen-now-playing-ink) !important;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-artist {
+    font-size: 0.85em !important;
+    opacity: 0.7 !important;
+  }
+
+  /* seekbar with the times under it */
+  .zen-media-card.zen-media-card .zen-media-progress-hbox {
+    grid-area: 3 / 1 / 4 / -1;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: space-between;
+    height: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+
+  .zen-media-card.zen-media-card :is(.zen-media-current-time, .zen-media-duration) {
+    order: 1;
+    margin: 0 !important;
+    line-height: 10px;
+    font-size: 9px !important;
+    color: color-mix(in srgb, var(--zen-now-playing-ink) 55%, transparent) !important;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-duration {
+    order: 2;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-progress-bar {
+    order: 0;
+    flex: 1 0 100%;
+    height: 20px !important;
+    margin-block: -3px !important;
+
+    /* only the unplayed part, so no line shows through the faint wave */
+    &::-moz-range-track {
+      height: 6px !important;
+      background: linear-gradient(
+        to right,
+        transparent var(--zen-now-playing-progress, 0%),
+        color-mix(in srgb, var(--zen-now-playing-ink) 25%, transparent) var(--zen-now-playing-progress, 0%)
+      ) !important;
+    }
+
+    /* mask layers: front wave, back wave (50% opacity), flat bar */
+    &::-moz-range-progress {
+      height: 20px !important;
+      border-radius: 0 !important;
+      background: var(--zen-now-playing-accent) !important;
+      mask-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10C18 10 22 1 40 1S62 10 90 10Z'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 10' preserveAspectRatio='none'%3E%3Cpath fill-opacity='.5' d='M0 10C12 10 20 2 32 2S52 10 64 10Z'/%3E%3C/svg%3E"),
+        linear-gradient(black 0 0);
+      mask-repeat: repeat-x;
+      mask-size: 90px 0px, 64px 0px, 100% 6px;
+      mask-position-x: 0px;
+      mask-position-y: bottom 12px, bottom 12px, center;
+      animation: zen-now-playing-oneui-wave 3s linear infinite paused;
+      transition: mask-size 0.5s var(--zen-now-playing-ease);
+    }
+
+    &::-moz-range-thumb {
+      width: 12px !important;
+      height: 12px !important;
+      border-radius: 50% !important;
+      background: var(--zen-now-playing-accent) !important;
+    }
+  }
+
+  .zen-media-card.zen-media-card.playing .zen-media-progress-bar::-moz-range-progress {
+    mask-size: 90px 8px, 64px 8px, 100% 6px;
+    animation-play-state: running;
+  }
+
+  /* controls */
+  .zen-media-card.zen-media-card :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button).toolbarbutton-1 {
+    grid-row: 4;
+    margin-inline: 0 !important;
+
+    > .toolbarbutton-icon {
+      width: 30px !important;
+      height: 26px !important;
+      padding: 5px 7px !important;
+    }
+  }
+
+  .zen-media-card.zen-media-card .zen-media-previoustrack-button.toolbarbutton-1 {
+    grid-column: 2;
+  }
+  .zen-media-card.zen-media-card .zen-media-playpause-button.toolbarbutton-1 {
+    grid-column: 3;
+  }
+  .zen-media-card.zen-media-card .zen-media-nexttrack-button.toolbarbutton-1 {
+    grid-column: 4;
+  }
+
+  /* open: on hover, or the front card while pinned */
+  &:hover .zen-media-card.zen-media-card,
+  &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
+    .zen-media-focus-button {
+      height: 18px !important;
+      opacity: 1;
+    }
+
+    .zen-media-progress-hbox {
+      height: 28px !important;
+      margin: 2px 0 0 !important;
+    }
+
+    :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button) {
+      max-height: 26px !important;
+      margin-top: 0 !important;
+    }
+  }
+}
+
+@keyframes zen-now-playing-oneui-wave {
+  to {
+    mask-position-x: 90px, -64px, 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #zen-media-controls-toolbar[zen-now-playing-style="oneui"] .zen-media-progress-bar::-moz-range-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+}
