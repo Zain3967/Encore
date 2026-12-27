@@ -1,0 +1,25 @@
+/*
+ * Sine settings window: hide options that don't apply to the chosen style.
+ * Sine only checks "conditions" after a setting changes, so CSS covers the first open.
+ */
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist:not([value="material"])) > #zen-now-playing-material-seekbar,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist:not([value="glass"])) > #zen-now-playing-glass-background,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist:not([value="glass"])) > #zen-now-playing-glass-seekbar,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-glass-background menulist[value="zen"]) > #zen-now-playing-glass-seekbar,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="default"]) > #zen-now-playing-blur,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="default"]) > #zen-now-playing-appearance-heading,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-blur,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-appearance-heading,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="glass"]):has(#zen-now-playing-glass-background menulist[value="zen"]) > #zen-now-playing-blur,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="default"]) > #zen-now-playing-nothing-controls-only,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="default"]) > #zen-now-playing-nothing-red-pill,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]) > #zen-now-playing-nothing-controls-only,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]) > #zen-now-playing-nothing-red-pill,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-nothing-controls-only,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-nothing-red-pill,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-youtube-channel-picture,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="material"]) > #zen-now-playing-soundbars-always-move,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="nothing"]) > #zen-now-playing-soundbars-always-move,
+.sineItemPreferenceDialogContent:has(#zen-now-playing-style menulist[value="oneui"]) > #zen-now-playing-soundbars-always-move {
+  display: none !important;
+}
