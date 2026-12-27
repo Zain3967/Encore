@@ -38,6 +38,30 @@
   },
   {
     "type": "dropdown",
+    "property": "zen-now-playing-material-colors",
+    "label": "Colors",
+    "defaultValue": "artwork",
+    "options": [
+      {
+        "label": "Adapt to artwork",
+        "value": "artwork"
+      },
+      {
+        "label": "Theme colors",
+        "value": "zen"
+      }
+    ],
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "material"
+        }
+      }
+    ]
+  },
+  {
+    "type": "dropdown",
     "property": "zen-now-playing-material-seekbar",
     "label": "Seekbar shape",
     "defaultValue": "wavy",
@@ -123,10 +147,88 @@
     "defaultValue": "",
     "conditions": [
       {
+        "conditions": [
+          {
+            "if": {
+              "property": "zen-now-playing-style",
+              "value": "material"
+            }
+          },
+          {
+            "if": {
+              "property": "zen-now-playing-material-colors",
+              "value": "artwork"
+            }
+          }
+        ],
+        "operator": "AND"
+      },
+      {
         "if": {
           "property": "zen-now-playing-style",
-          "value": "material"
+          "value": "oneui"
         }
+      },
+      {
+        "conditions": [
+          {
+            "if": {
+              "property": "zen-now-playing-style",
+              "value": "glass"
+            }
+          },
+          {
+            "if": {
+              "property": "zen-now-playing-glass-background",
+              "value": "artwork"
+            }
+          }
+        ],
+        "operator": "AND"
+      }
+    ],
+    "operator": "OR"
+  },
+  {
+    "type": "dropdown",
+    "property": "zen-now-playing-dim",
+    "label": "Dim the background",
+    "defaultValue": "off",
+    "options": [
+      {
+        "label": "Off",
+        "value": "off"
+      },
+      {
+        "label": "Low",
+        "value": "low"
+      },
+      {
+        "label": "Medium",
+        "value": "medium"
+      },
+      {
+        "label": "High",
+        "value": "high"
+      }
+    ],
+    "conditions": [
+      {
+        "conditions": [
+          {
+            "if": {
+              "property": "zen-now-playing-style",
+              "value": "material"
+            }
+          },
+          {
+            "if": {
+              "property": "zen-now-playing-material-colors",
+              "value": "artwork"
+            }
+          }
+        ],
+        "operator": "AND"
       },
       {
         "if": {
@@ -184,7 +286,14 @@
     "property": "zen-now-playing-nothing-red-pill",
     "label": "Red play button when paused",
     "defaultValue": true,
-"conditions": [{ "if": { "property": "zen-now-playing-style", "value": "nothing" } }],
+    "conditions": [
+      {
+        "if": {
+          "property": "zen-now-playing-style",
+          "value": "nothing"
+        }
+      }
+    ],
     "operator": "OR"
   },
   {
