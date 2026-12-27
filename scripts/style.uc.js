@@ -7,7 +7,7 @@
   const SEEKBAR = "zen-now-playing-material-seekbar";
   const BLUR = "zen-now-playing-blur";
   const FLAGS = ["zen-now-playing-nothing-controls-only", "zen-now-playing-nothing-red-pill"];
-  const GLASS = ["zen-now-playing-glass-background", "zen-now-playing-glass-seekbar"];
+    const GLASS = ["zen-now-playing-glass-background", "zen-now-playing-glass-seekbar", "zen-now-playing-glass-collapsed"];
   const PREFS = [STYLE, SEEKBAR, BLUR, ...GLASS, ...FLAGS];
   let waiting = false;
 
@@ -21,7 +21,7 @@
     }
     bar.setAttribute("zen-now-playing-style", read(STYLE, "default"));
     bar.setAttribute("zen-now-playing-seekbar", read(SEEKBAR, "wavy"));
-    GLASS.forEach((name) => bar.setAttribute(name, read(name, "artwork")));
+    GLASS.forEach((name) => bar.setAttribute(name, read(name, name.endsWith("collapsed") ? "title" : "artwork")));
         for (const name of FLAGS) {
     bar.toggleAttribute(name, Services.prefs.getBoolPref(name, name.endsWith("red-pill")));
     }
