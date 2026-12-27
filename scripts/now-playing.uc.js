@@ -464,12 +464,11 @@
     setRing(card, fraction);
     card.element.style.setProperty("--zen-now-playing-progress", `${fraction * 100}%`);
     if (durationEl) {
-      // the Nothing style shows the total length, the others the time left
-      const nothing = document.getElementById("zen-media-controls-toolbar")?.getAttribute("zen-now-playing-style") === "nothing";
-      const played = fraction * card.duration;
-      durationEl.textContent = nothing
-        ? `/${card.formatSecondsToTime(card.duration)}`
-        : `-${card.formatSecondsToTime(Math.max(0, card.duration - played))}`;
+      // Nothing shows "/total", One UI shows the total, the others the time left
+      const style = Services.prefs.getStringPref("zen-now-playing-style", "default");
+      const total = card.formatSecondsToTime(card.duration);
+      const left = card.formatSecondsToTime(Math.max(0, card.duration * (1 - fraction)));
+      durationEl.textContent = style === "nothing" ? `/${total}` : style === "oneui" ? total : `-${left}`;
     }
   }
 
@@ -862,6 +861,13 @@
     refresh();
     watchPrefs(HIDE_EMOJI_PREF, redropCardEmoji);
     watchPrefs(YOUTUBE_AVATAR_PREF, refreshYouTubeAvatars);
+        watchPrefs("zen-now-playing-style", () => {
+      for (const element of toolbar.querySelectorAll(".zen-media-card")) {
+        if (element.__ziaCard) {
+          showTimeLeft(element.__ziaCard);
+        }
+      }
+    });
     watchPrefs(SOUND_BARS_ALWAYS_PREF, () => {
       for (const element of toolbar.querySelectorAll(".zen-media-card")) {
         applyCardSoundBars(element);
