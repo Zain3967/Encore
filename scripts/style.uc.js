@@ -7,7 +7,8 @@
   const SEEKBAR = "zen-now-playing-material-seekbar";
   const BLUR = "zen-now-playing-blur";
   const FLAGS = ["zen-now-playing-nothing-controls-only", "zen-now-playing-nothing-red-pill"];
-  const PREFS = [STYLE, SEEKBAR, BLUR, ...FLAGS];
+  const GLASS = ["zen-now-playing-glass-background", "zen-now-playing-glass-seekbar"];
+  const PREFS = [STYLE, SEEKBAR, BLUR, ...GLASS, ...FLAGS];
   let waiting = false;
 
   const toolbar = () => document.getElementById("zen-media-controls-toolbar");
@@ -20,6 +21,7 @@
     }
     bar.setAttribute("zen-now-playing-style", read(STYLE, "default"));
     bar.setAttribute("zen-now-playing-seekbar", read(SEEKBAR, "wavy"));
+    GLASS.forEach((name) => bar.setAttribute(name, read(name, "artwork")));
         for (const name of FLAGS) {
     bar.toggleAttribute(name, Services.prefs.getBoolPref(name, name.endsWith("red-pill")));
     }
@@ -51,6 +53,7 @@
     const bar = toolbar();
     bar?.removeAttribute("zen-now-playing-style");
     bar?.removeAttribute("zen-now-playing-seekbar");
+    GLASS.forEach((name) => bar?.removeAttribute(name));
     FLAGS.forEach((name) => bar?.removeAttribute(name));
     bar?.style.removeProperty("--zen-now-playing-backdrop-blur");
   }
