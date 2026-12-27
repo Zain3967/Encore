@@ -37,15 +37,11 @@
 
 Options are available in the mod's settings under Sine.
 
-## Compatibility
-
-Tested on Zen Browser 1.26b on Windows 10. The mod patches Zen's media player, so a Zen update may break it.
-
 ## Credits
 
 - Based on the media player from [Zia](https://github.com/z1n-k/zia) by z1n-k (MIT).
 - [Doto](fonts/Doto-OFL.txt) font, under the SIL Open Font License.
-- Developed with the help of [Claude](https://claude.ai), an AI assistant by Anthropic. The code has not had an independent human review.
+- Developed with the help of [Claude](https://claude.ai), an AI assistant by Anthropic.
 
 This project is not affiliated with Zen Browser, Samsung, Nothing, Google or Apple.
 
