@@ -58,6 +58,19 @@
     "defaultValue": "18",
     "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "material" } }]
   },
+    {
+    "type": "dropdown",
+    "property": "zen-now-playing-oneui-blur",
+    "label": "One UI background blur",
+    "defaultValue": "off",
+    "options": [
+      { "label": "Off", "value": "off" },
+      { "label": "Light", "value": "light" },
+      { "label": "Medium", "value": "medium" },
+      { "label": "Strong", "value": "strong" }
+    ],
+    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "oneui" } }]
+  },
   {
     "type": "separator",
     "label": "Pin"
