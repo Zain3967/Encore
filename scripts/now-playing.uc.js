@@ -468,7 +468,7 @@
       const style = Services.prefs.getStringPref("zen-now-playing-style", "default");
       const total = card.formatSecondsToTime(card.duration);
       const left = card.formatSecondsToTime(Math.max(0, card.duration * (1 - fraction)));
-      durationEl.textContent = style === "nothing" ? `/${total}` : style === "oneui" ? total : `-${left}`;
+      durationEl.textContent = style === "nothing" ? `/${total}` : style === "oneui" || style === "glass" ? total : `-${left}`;
     }
   }
 
