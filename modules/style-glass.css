@@ -233,7 +233,7 @@
   }
 
   /* collapsed, with controls in place of the title */
-  &[zen-now-playing-glass-collapsed="controls"]:not(:hover, [zen-now-playing-pinned]) .zen-media-card.zen-media-card {
+  &[zen-now-playing-nothing-controls-only]:not(:hover, [zen-now-playing-pinned]) .zen-media-card.zen-media-card {
     .zen-media-info-vbox {
       display: none !important;
     }
@@ -253,7 +253,19 @@
     }
   }
 
-   /* background: blurred artwork, white text and icons */
+   /* red play button while paused (shared with the Nothing style) */
+  &[zen-now-playing-nothing-red-pill] .zen-media-card.zen-media-card:not(.playing) .zen-media-playpause-button.toolbarbutton-1 > .toolbarbutton-icon {
+    width: 30px !important;
+    background-color: #d71921 !important;
+    color: white !important;
+    fill: white !important;
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+  }
+
+  /* background: blurred artwork, white text and icons */
   &[zen-now-playing-glass-background="artwork"] {
     .zen-media-card.zen-media-card {
       --zen-now-playing-accent: color-mix(in srgb, var(--zia-media-glow-a) 70%, white);
