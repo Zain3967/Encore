@@ -81,7 +81,7 @@
     gap: 0;
     min-height: 0 !important;
     max-height: 0 !important;
-    overflow: hidden;
+    overflow: clip !important;
     opacity: 0;
     transition: max-height 0.3s var(--zen-now-playing-ease), opacity 0.2s ease;
   }
