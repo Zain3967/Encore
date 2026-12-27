@@ -18,18 +18,15 @@
     overflow: clip !important;
 
         &::before {
-      inset: calc(-2 * var(--zen-now-playing-oneui-blur-size, 0px));
+      inset: calc(-2 * var(--zen-now-playing-blur, 0px));
       opacity: 1;
-      filter: blur(var(--zen-now-playing-oneui-blur-size, 0px));
+      filter: blur(var(--zen-now-playing-blur, 0px));
       background:
         linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 68%, transparent) 0 0),
         var(--zen-now-playing-cover, none) center / cover no-repeat;
     }
   }
 
-  &[zen-now-playing-oneui-blur="light"] { --zen-now-playing-oneui-blur-size: 3px; }
-  &[zen-now-playing-oneui-blur="medium"] { --zen-now-playing-oneui-blur-size: 8px; }
-  &[zen-now-playing-oneui-blur="strong"] { --zen-now-playing-oneui-blur-size: 16px; }
   
   .zen-media-main-vbox {
     grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
