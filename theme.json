@@ -1,11 +1,11 @@
 {
   "id": "2bf9f95f-8317-43e6-90b2-e666e748ecf2",
   "name": "Encore",
-  "description": "A sidebar media player for Zen Browser with four styles: Default, Material 3 Expressive, Nothing and Samsung One UI.",
+  "description": "A sidebar media player for Zen Browser with five styles: Default, Material 3 Expressive, Nothing, Samsung One UI and Liquid Glass.",
   "readme": "https://raw.githubusercontent.com/Zain3967/zen-now-playing/main/README.md",
   "author": "Zain3967",
-  "version": "1.9.0",
-  "updatedAt": "2026-12-27T16:00:00Z",
+  "version": "1.10.0",
+  "updatedAt": "2026-12-27T18:00:00Z",
   "style": {
     "chrome": "chrome.css"
   },
