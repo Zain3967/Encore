@@ -184,20 +184,7 @@
     "property": "zen-now-playing-nothing-red-pill",
     "label": "Red play button when paused",
     "defaultValue": true,
-    "conditions": [
-      {
-        "if": {
-          "property": "zen-now-playing-style",
-          "value": "nothing"
-        }
-      },
-      {
-        "if": {
-          "property": "zen-now-playing-style",
-          "value": "glass"
-        }
-      }
-    ],
+"conditions": [{ "if": { "property": "zen-now-playing-style", "value": "nothing" } }],
     "operator": "OR"
   },
   {
