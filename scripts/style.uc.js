@@ -22,9 +22,9 @@
     // blank leaves the property unset, so each style uses its own default
     const blur = parseFloat(read(BLUR, ""));
     if (Number.isFinite(blur)) {
-      bar.style.setProperty("--zen-now-playing-blur", `${Math.min(60, Math.max(0, blur))}px`);
+      bar.style.setProperty("--zen-now-playing-backdrop-blur", `${Math.min(60, Math.max(0, blur))}px`);
     } else {
-      bar.style.removeProperty("--zen-now-playing-blur");
+      bar.style.removeProperty("--zen-now-playing-backdrop-blur");
     }
   }
 
@@ -47,7 +47,7 @@
     const bar = toolbar();
     bar?.removeAttribute("zen-now-playing-style");
     bar?.removeAttribute("zen-now-playing-seekbar");
-    bar?.style.removeProperty("--zen-now-playing-blur");
+    bar?.style.removeProperty("--zen-now-playing-backdrop-blur");
   }
 
   window.zenNowPlayingStyleDispose = dispose;
