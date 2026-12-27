@@ -1,42 +1,54 @@
-# Zen Now Playing
+<div align="center">
 
-![AI-generated](https://img.shields.io/badge/AI--generated-Claude-d97757)
-![Zen](https://img.shields.io/badge/Zen_Browser-1.26b-blue)
+# Encore
+
+**A sidebar media player for Zen Browser, in four styles.**
+
+<a href="https://zen-browser.app"><img src="assets/made-for-zen.png" alt="Made for Zen Browser" width="180"></a>
+
+![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.26b-blue)
+![Sine mod](https://img.shields.io/badge/Sine-mod-555555)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-A macOS Now Playing style sidebar media player for [Zen Browser](https://zen-browser.app), as a [Sine](https://github.com/CosmoCreeper/Sine) mod.
+</div>
 
-> **AI disclaimer:** this mod was ported and written by an AI assistant ([Claude](https://claude.ai), made by Anthropic), working from the open-source [Zia](https://github.com/z1n-k/zia) mod. It was tested by hand on Zen 1.26b on Windows, but it has not had a human code review. It patches parts of Zen's own media player code, so a Zen update can break it. Use it at your own risk.
+## Styles
 
-## What it does
+| Style | Description |
+| --- | --- |
+| Default | macOS Now Playing look with a progress ring, using your Zen theme colors |
+| Material 3 Expressive | Full artwork background with a wavy or straight seekbar |
+| Nothing | Monochrome dot-matrix design with a dotted seekbar |
+| Samsung One UI | Artwork background with animated seekbar waves |
 
-- Artwork with a progress ring, or a favicon tile when a page gives no artwork
-- Card and ring glow in the artwork's colors
-- Pill-shaped seekbar that thickens on hover, with no thumb
-- Previous, play/pause, next, picture-in-picture and close buttons appear when you hover the card
-- Stays visible while a video is in picture-in-picture
-- Removes emoji from titles and shows a LIVE label for streams that report no position
+## Features
+
+- Playback controls directly in the sidebar
 - Optional pin button that keeps the player open
-- Colors follow your Zen theme (`--zen-sidebar-notification-bg`, `--zen-primary-color`, `--zen-colors-secondary`), so color mods such as Catppuccin apply to it
+- Stays visible during picture-in-picture
+- Optional YouTube channel pictures
+- Adjustable background blur for Material and One UI
 
-## Install
+## Installation
 
-1. Open Sine mods page in Zen's Settings.
-2. Copy this repository's URL and paste it into the box directly under the marketplace.
-3. Play something and switch to another tab to see the card.
+1. Install [Sine](https://github.com/CosmoCreeper/Sine) and allow JavaScript from unofficial sources in its settings.
+2. In Sine's mod settings, add `Zain3967/zen-now-playing`.
+3. Restart Zen.
 
-## Customize
+Options are available in the mod's settings under Sine.
 
-The look is set by CSS variables at the top of `modules/player.css`, under `#zen-media-controls-toolbar`: card height (collapsed and expanded), corner radius, artwork and ring size, and the spring animation. Change them there.
+## Compatibility
 
-## Not included
+Tested on Zen Browser 1.26b on Windows 10. The mod patches Zen's media player, so a Zen update may break it.
 
-These parts of Zia were left out on purpose:
+## Credits
 
-- Tab sound bars and the selected-tab glow
-- Kick and YouTube channel pictures, and YouTube LIVE detection (they need extra browser actor files)
-- Light-mode, Ultra and glass-off styling
+- Based on the media player from [Zia](https://github.com/z1n-k/zia) by z1n-k (MIT).
+- [Doto](fonts/Doto-OFL.txt) font, under the SIL Open Font License.
+- Developed with the help of [Claude](https://claude.ai), an AI assistant by Anthropic. The code has not had an independent human review.
 
-## Credits and license
+This project is not affiliated with Zen Browser, Samsung, Nothing, Google or Apple.
 
-The player's design and code come from [Zia](https://github.com/z1n-k/zia) by z1n-k, used under the MIT license. See `LICENSE`.
+## License
+
+MIT. See [LICENSE](LICENSE).
