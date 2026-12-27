@@ -1,7 +1,7 @@
 {
   "id": "2bf9f95f-8317-43e6-90b2-e666e748ecf2",
-  "name": "Zen Now Playing",
-  "description": "A macOS Now Playing style sidebar media player for Zen Browser: artwork with a progress ring, pill seekbar, and Zen theme colors.",
+  "name": "Encore",
+  "description": "A sidebar media player for Zen Browser with four styles: Default, Material 3 Expressive, Nothing and Samsung One UI.",
   "readme": "https://raw.githubusercontent.com/Zain3967/zen-now-playing/main/README.md",
   "author": "Zain3967",
   "version": "1.9.0",
