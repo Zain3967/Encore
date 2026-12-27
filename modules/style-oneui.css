@@ -17,39 +17,48 @@
     padding: 9px 12px !important;
     overflow: clip !important;
 
-    &::before {
-      inset: 0;
+        &::before {
+      inset: calc(-2 * var(--zen-now-playing-oneui-blur-size, 0px));
       opacity: 1;
+      filter: blur(var(--zen-now-playing-oneui-blur-size, 0px));
       background:
         linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 68%, transparent) 0 0),
         var(--zen-now-playing-cover, none) center / cover no-repeat;
     }
   }
 
+  &[zen-now-playing-oneui-blur="light"] { --zen-now-playing-oneui-blur-size: 3px; }
+  &[zen-now-playing-oneui-blur="medium"] { --zen-now-playing-oneui-blur-size: 8px; }
+  &[zen-now-playing-oneui-blur="strong"] { --zen-now-playing-oneui-blur-size: 16px; }
+  
   .zen-media-main-vbox {
     grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
     column-gap: 14px;
   }
 
-  .zen-media-card :is(.zen-media-mute-button, .zen-media-close-button),
+  .zen-media-card .zen-media-close-button,
   .zen-media-card .zen-media-focus-button .zia-ring {
     display: none !important;
   }
 
-  /* top row: tab icon and pin or picture-in-picture */
   .zen-media-card.zen-media-card .zen-media-focus-button {
     grid-area: 1 / 1;
     justify-self: start;
     height: 0 !important;
+    min-height: 0 !important;
     opacity: 0;
+  }
 
-    > .toolbarbutton-icon,
-    image {
-      border-radius: 50% !important;
-      corner-shape: round !important;
-      clip-path: inset(0 round 50%);
-    }
+  .zen-media-card.zen-media-card .zen-media-focus-button.toolbarbutton-1 > .toolbarbutton-icon {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    corner-shape: round !important;
+    clip-path: inset(0 round 50%);
   }
 
   .zen-media-card.zen-media-card :is(.zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
@@ -70,6 +79,11 @@
     grid-area: 2 / 1 / 3 / -1;
     padding-inline: 0;
     gap: 0;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s var(--zen-now-playing-ease), opacity 0.2s ease;
   }
 
   .zen-media-card.zen-media-card :is(.zen-media-title, .zen-media-artist) {
@@ -87,10 +101,10 @@
     flex-wrap: wrap;
     align-content: flex-start;
     justify-content: space-between;
-    height: 14px !important;
+    height: 0 !important;
+    opacity: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    opacity: 1 !important;
     overflow: visible !important;
   }
 
@@ -187,22 +201,43 @@
     grid-column: 4;
   }
 
+  .zen-media-card.zen-media-card.zen-media-card .zen-media-mute-button {
+    grid-area: 4 / 5;
+    justify-self: start;
+    align-self: center;
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 8.5q3 3.500 0 7l1.500 1.500q4.500-5 0-10z'/%3E%3C/svg%3E") !important;
+
+    > .toolbarbutton-icon {
+      width: 30px !important;
+      height: 26px !important;
+      padding: 5px 7px !important;
+    }
+  }
+
+  .zen-media-card.zen-media-card.zen-media-card[muted] .zen-media-mute-button {
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 10.400L16.400 9 18.500 11.100 20.600 9 22 10.400 19.900 12.500 22 14.600 20.600 16 18.500 13.900 16.400 16 15 14.600 17.100 12.500z'/%3E%3C/svg%3E") !important;
+  }
+  
   /* open: on hover, or the front card while pinned */
   &:hover .zen-media-card.zen-media-card,
-  &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
     .zen-media-focus-button {
       height: 18px !important;
+      opacity: 1;
+    }
+
+    .zen-media-info-vbox {
+      max-height: 40px !important;
       opacity: 1;
     }
 
     .zen-media-progress-hbox {
       height: 28px !important;
       margin: 2px 0 0 !important;
+      opacity: 1 !important;
     }
 
     :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button) {
       max-height: 26px !important;
       margin-top: 0 !important;
     }
-  }
 }
