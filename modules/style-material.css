@@ -19,7 +19,8 @@
     overflow: clip !important;
 
     &::before {
-      inset: calc(-2 * var(--zen-now-playing-blur, 18px));
+      inset: calc(-2 * var(--zen-now-playing-backdrop-blur, 18px));
+      filter: blur(var(--zen-now-playing-backdrop-blur, 18px));
       border-radius: 0 !important;
       opacity: 1;
       background:
@@ -28,7 +29,6 @@
           color-mix(in srgb, var(--zen-now-playing-shade) 75%, transparent)
         ),
         var(--zen-now-playing-cover, none) center / cover no-repeat;
-      filter: blur(var(--zen-now-playing-blur, 18px));
       transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
