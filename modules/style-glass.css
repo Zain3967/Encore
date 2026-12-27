@@ -1,0 +1,260 @@
+/* Liquid Glass style. The attributes come from scripts/style.uc.js */
+#zen-media-controls-toolbar[zen-now-playing-style="glass"] {
+  --zia-media-card-height: 64px;
+  --zia-media-card-height-open: 124px;
+  --zia-media-radius: 16px;
+  --zen-now-playing-art-open: 92px; /* lower this if your sidebar is narrow */
+  --zen-now-playing-art-radius: 10px;
+  --zen-now-playing-ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  .zen-media-card.zen-media-card {
+    --zen-now-playing-gap: 0px;
+    overflow: clip !important;
+  }
+
+  /* art | gap | mute | previous | play | next | pip or pin */
+  .zen-media-main-vbox {
+    grid-template-columns: var(--zia-media-ring-size) var(--zen-now-playing-gap, 0px) repeat(5, minmax(0, 1fr));
+    transition: grid-template-columns var(--zia-spring-time) var(--zia-spring);
+  }
+
+  .zen-media-card.zen-media-card .zen-media-close-button {
+    display: none !important;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-focus-button {
+    grid-area: 1 / 1;
+    transition:
+      width var(--zia-spring-time) var(--zia-spring),
+      height var(--zia-spring-time) var(--zia-spring),
+      filter 0.3s ease !important;
+
+    > .toolbarbutton-icon,
+    image {
+      transition:
+        width var(--zia-spring-time) var(--zia-spring),
+        height var(--zia-spring-time) var(--zia-spring),
+        min-width var(--zia-spring-time) var(--zia-spring),
+        min-height var(--zia-spring-time) var(--zia-spring),
+        scale var(--zia-spring-time) var(--zia-spring),
+        opacity 0.2s ease,
+        filter 0.2s ease;
+    }
+  }
+
+  .zen-media-card.zen-media-card .zen-media-info-vbox {
+    grid-area: 1 / 3 / 2 / 7;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-mute-button {
+    grid-area: 1 / 7;
+  }
+
+  /* seekbar with the times under it */
+  .zen-media-card.zen-media-card .zen-media-progress-hbox {
+    grid-area: 2 / 3 / 3 / -1;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: space-between;
+    padding: 0 !important;
+  }
+
+  .zen-media-card.zen-media-card :is(.zen-media-current-time, .zen-media-duration) {
+    order: 1;
+    margin: 0 !important;
+    line-height: 11px;
+    font-size: 9px !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-duration {
+    order: 2;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-progress-bar {
+    order: 0;
+    flex: 1 0 100%;
+    margin-block: 2px !important;
+
+    &::-moz-range-track {
+      background: color-mix(in srgb, currentColor 24%, transparent) !important;
+    }
+
+    &::-moz-range-progress {
+      background: var(--zen-now-playing-accent) !important;
+    }
+  }
+
+  .zen-media-card.zen-media-card :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
+    grid-row: 3;
+    justify-self: center;
+    margin-inline: 0 !important;
+
+    > .toolbarbutton-icon {
+      width: 24px !important;
+      height: 24px !important;
+      padding: 5px !important;
+      border-radius: 999px !important;
+      corner-shape: round !important;
+      transition: scale 0.3s var(--zia-spring), background-color 0.2s ease;
+    }
+
+    &:active > .toolbarbutton-icon {
+      scale: 0.82;
+    }
+  }
+
+  .zen-media-card.zen-media-card .zen-media-previoustrack-button.toolbarbutton-1 {
+    grid-column: 4;
+  }
+
+  .zen-media-card.zen-media-card .zen-media-playpause-button.toolbarbutton-1 {
+    grid-column: 5;
+
+    > .toolbarbutton-icon {
+      width: 26px !important;
+      height: 26px !important;
+      padding: 4px !important;
+    }
+  }
+
+  .zen-media-card.zen-media-card .zen-media-nexttrack-button.toolbarbutton-1 {
+    grid-column: 6;
+  }
+
+  .zen-media-card.zen-media-card :is(.zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
+    grid-column: 7;
+  }
+
+  /* open: on hover, or the front card while pinned */
+  &:hover .zen-media-card.zen-media-card,
+  &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
+    --zia-media-ring-size: var(--zen-now-playing-art-open);
+    --zia-media-art-size: var(--zen-now-playing-art-open);
+    --zen-now-playing-gap: 10px;
+
+    .zen-media-focus-button {
+      grid-area: 1 / 1 / 4 / 2;
+      filter: drop-shadow(0 4px 8px color-mix(in srgb, black 35%, transparent));
+
+      .zia-ring {
+        opacity: 0;
+      }
+
+      > .toolbarbutton-icon,
+      image {
+        border-radius: var(--zen-now-playing-art-radius) !important;
+        clip-path: inset(0 round var(--zen-now-playing-art-radius));
+      }
+    }
+
+    .zen-media-info-vbox {
+      grid-column: 3 / -1;
+      padding-inline: 0;
+      text-align: center;
+    }
+
+    .zen-media-progress-hbox {
+      height: 24px !important;
+      margin: 3px 0 0 !important;
+    }
+
+    .zen-media-progress-bar {
+      --progress-height: 4px;
+
+      &:hover {
+        --progress-height: 7px;
+      }
+    }
+
+    :is(.zen-media-previoustrack-button, .zen-media-playpause-button, .zen-media-nexttrack-button, .zen-media-pip-button, .zen-now-playing-pin-button) {
+      margin-top: 2px !important;
+    }
+
+    /* speaker icon while open, the sound bars stay when collapsed */
+    .zen-media-mute-button {
+      grid-area: 3 / 3;
+      justify-self: center;
+      margin-top: 2px !important;
+      list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 8.5q3 3.5 0 7l1.5 1.5q4.5-5 0-10z'/%3E%3C/svg%3E") !important;
+
+      > .toolbarbutton-icon {
+        width: 24px !important;
+        height: 24px !important;
+        padding: 5px !important;
+        border-radius: 999px !important;
+        corner-shape: round !important;
+      }
+    }
+
+    &[muted] .zen-media-mute-button {
+      list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 10.4L16.4 9l2.1 2.1L20.6 9l1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z'/%3E%3C/svg%3E") !important;
+    }
+
+    /* the artwork shrinks a little while paused */
+    &:not(.playing) .zen-media-focus-button :is(image, .toolbarbutton-icon) {
+      scale: 0.9;
+    }
+  }
+
+  /* background: blurred artwork, white text and icons */
+  &[zen-now-playing-glass-background="artwork"] {
+    .zen-media-card.zen-media-card {
+      --zen-now-playing-accent: color-mix(in srgb, var(--zia-media-glow-a) 70%, white);
+      --zen-now-playing-shade: color-mix(in srgb, var(--zia-media-glow-a) 30%, black);
+      color: white !important;
+      background-color: var(--zen-now-playing-shade) !important;
+
+      &::before {
+        inset: calc(-2 * var(--zen-now-playing-backdrop-blur, 24px));
+        border-radius: 0 !important;
+        filter: blur(var(--zen-now-playing-backdrop-blur, 24px)) saturate(1.3);
+        opacity: 1;
+        background:
+          linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 45%, transparent) 0 0),
+          var(--zen-now-playing-cover, none) center / cover no-repeat;
+        transition: scale 0.6s var(--zen-now-playing-ease);
+      }
+
+      &:hover::before {
+        scale: 1.08;
+      }
+
+      :is(.zen-media-title, .zen-media-current-time, .zen-media-duration, .toolbarbutton-1) {
+        color: white !important;
+      }
+
+      .zen-media-artist {
+        color: color-mix(in srgb, white 70%, transparent) !important;
+      }
+    }
+
+    &[zen-now-playing-glass-seekbar="white"] .zen-media-card.zen-media-card {
+      --zen-now-playing-accent: white;
+    }
+  }
+
+  /* background: solid theme color, accent icons and seekbar */
+  &[zen-now-playing-glass-background="zen"] .zen-media-card.zen-media-card {
+    --zen-now-playing-accent: var(--zen-primary-color, currentColor);
+    background-color: var(--zia-media-solid, var(--zia-media-card-base)) !important;
+
+    &::before {
+      display: none;
+    }
+
+    .toolbarbutton-1 {
+      color: var(--zen-now-playing-accent) !important;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #zen-media-controls-toolbar[zen-now-playing-style="glass"] * {
+    transition: none !important;
+  }
+
+  #zen-media-controls-toolbar[zen-now-playing-style="glass"] .zen-media-card::before {
+    transition: none !important;
+  }
+}
