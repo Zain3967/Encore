@@ -602,6 +602,12 @@
           watchTimeLeft(this);
           showTimeLeft(this);
           markLiveStream(this);
+          // Zen doesn't always redraw the picture when the next video starts
+          const track = `${youTubeVideo(this.browser)}|${bestArtwork(this.controller?.getMetadata?.()?.artwork)}`;
+          if (this.__zenTrack !== track) {
+            this.__zenTrack = track;
+            this.updateIcon();
+          }
           if (!known) {
             repaintSoundTabs();
           }
@@ -656,7 +662,7 @@
   }
 
   // reads the channel picture out of the page; "" if there's none
-  function askYouTubeAvatar(browser) {
+  function askYouTubeAvatar(browser, video) {
     const mm = browser.messageManager;
     const name = `zen-now-playing-avatar-${++avatarRequest}`;
     // kept apart by page type: YouTube leaves the other page's elements around, hidden
@@ -665,6 +671,12 @@
     const script = `(() => {
       const isShort = content.location.pathname.startsWith("/shorts/");
       const all = [...content.document.querySelectorAll(isShort ? ${JSON.stringify(shorts)} : ${JSON.stringify(watch)})];
+      // the page hasn't caught up with the new video yet
+      const shown = content.document.querySelector("ytd-watch-flexy")?.getAttribute("video-id");
+      if (!isShort && shown && shown !== ${JSON.stringify(video)}) {
+        sendAsyncMessage("${name}", "");
+        return;
+      }
       // the one on screen, as Shorts keeps neighbouring videos loaded
       const img = all.find((i) => {
         const r = i.getBoundingClientRect();
@@ -686,15 +698,16 @@
     });
   }
 
-  // asks a few times: right after a video change the page can still show the last channel
+  // Right after a video change YouTube still shows the last channel for a while, so
+  // the picture is checked again for about 45 seconds and replaced whenever it differs
   async function loadYouTubeAvatar(card, video) {
     try {
-      for (const wait of [0, 1500, 3000]) {
+      for (const wait of [0, 700, 1500, 3000, 6000, 12000, 24000]) {
         await new Promise((resolve) => setTimeout(resolve, wait));
         if (disposed || youTubeVideo(card.browser) !== video) {
           break;
         }
-        const pic = await askYouTubeAvatar(card.browser);
+        const pic = await askYouTubeAvatar(card.browser, video);
         if (!disposed && pic && youTubeVideo(card.browser) === video && pic !== youTubeAvatars.get(video)) {
           youTubeAvatars.set(video, pic);
           card.updateIcon();
@@ -718,8 +731,12 @@
     if (!video) {
       return "";
     }
-    if (!youTubeAvatars.has(video)) {
-      youTubeAvatars.set(video, "");
+    // checked again each time the card moves to a video, cached or not
+    if (card.__zenAvatarVideo !== video) {
+      card.__zenAvatarVideo = video;
+      if (!youTubeAvatars.has(video)) {
+        youTubeAvatars.set(video, "");
+      }
       loadYouTubeAvatar(card, video);
     }
     return youTubeAvatars.get(video) || "";
@@ -918,6 +935,10 @@
       element.style.removeProperty("--zen-now-playing-cover");
       element.style.removeProperty("--zen-now-playing-site");
       element.style.removeProperty("--zen-now-playing-progress");
+      if (card) {
+        delete card.__zenTrack;
+        delete card.__zenAvatarVideo;
+      }
       delete element.__ziaArtUrl;
       delete element.__ziaColors;
       delete element.__ziaSoundWatch;
