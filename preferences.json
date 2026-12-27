@@ -126,6 +126,20 @@
     ]
   },
   {
+    "type": "checkbox",
+    "property": "zen-now-playing-nothing-controls-only",
+    "label": "Show only controls when collapsed",
+    "defaultValue": false,
+    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "nothing" } }]
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-nothing-red-pill",
+    "label": "Red pill when paused",
+    "defaultValue": true,
+    "conditions": [{ "if": { "property": "zen-now-playing-style", "value": "nothing" } }]
+  },
+  {
     "type": "separator",
     "label": "Pin"
   },
