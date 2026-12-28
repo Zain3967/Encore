@@ -1,5 +1,5 @@
 /* Pin button: takes the picture-in-picture button's place. State comes from scripts/pin.uc.js */
-#zen-media-controls-toolbar {
+#zen-media-controls-toolbar:not(:where([zen-now-playing-style="zen"])) {
   .zen-media-card .zen-now-playing-pin-button.toolbarbutton-1 {
     grid-column: 1;
     grid-row: 3;
@@ -30,7 +30,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #zen-media-controls-toolbar {
+  #zen-media-controls-toolbar:not(:where([zen-now-playing-style="zen"])) {
     transition: none;
   }
 }
