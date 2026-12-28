@@ -7,6 +7,11 @@
 
   const running = new Map(); // name -> dispose
   const hooks = new Map(); // event -> Set of functions
+  const modules = new Map(); // name -> init, so a module can be started again
+  const STYLE_PREF = "zen-now-playing-style";
+  // "Zen default": Zen's own media bar, so only the settings module stays on
+  const isNative = () => Services.prefs.getStringPref(STYLE_PREF, "default") === "zen";
+  let native = isNative();
   let ready = !!window.gBrowserInit?.delayedStartupFinished;
   let refreshTimer = null;
 
@@ -85,6 +90,10 @@
 
   function run([name, init]) {
     stop(name);
+    modules.set(name, init);
+    if (native && name !== "settings") {
+      return;
+    }
     const disposers = [];
     running.set(name, disposers);
     try {
@@ -95,6 +104,35 @@
     // once the newest modules have their hooks in, the cards are drawn again
     clearTimeout(refreshTimer);
     refreshTimer = setTimeout(() => shared.emit("refresh"), 0);
+  }
+
+  // lets Zen draw its own text and picture again once ours are gone
+  function redrawZen() {
+    const cards = new Set([window.gZenMediaController?.frontCard]);
+    for (const element of shared.cards()) {
+      cards.add(element.__zenNowPlayingCard);
+    }
+    for (const card of cards) {
+      try {
+        card?.updateIcon();
+        card?.updatePosition?.();
+      } catch (err) {
+        noteError("redraw", err);
+      }
+    }
+  }
+
+  function switchNative() {
+    if (!ready || native === isNative()) {
+      return;
+    }
+    native = !native;
+    if (native) {
+      [...running.keys()].reverse().filter((name) => name !== "settings").forEach(stop);
+      redrawZen();
+    } else {
+      [...modules].filter(([name]) => !running.has(name)).forEach(run);
+    }
   }
 
   const entries = queue.splice(0);
@@ -108,6 +146,7 @@
 
   function start() {
     ready = true;
+    native = isNative();
     entries.splice(0).forEach(run);
   }
 
@@ -121,6 +160,7 @@
   function dispose() {
     clearTimeout(refreshTimer);
     [...running.keys()].reverse().forEach(stop);
+    Services.prefs.removeObserver(STYLE_PREF, switchNative);
     if (!ready) {
       Services.obs.removeObserver(startup, "browser-delayed-startup-finished");
     }
@@ -128,6 +168,7 @@
   }
 
   window.zenNowPlayingCoreDispose = dispose;
+  Services.prefs.addObserver(STYLE_PREF, switchNative);
   window.addEventListener("unload", dispose);
 
   if (ready) {
