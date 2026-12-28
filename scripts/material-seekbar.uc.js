@@ -32,6 +32,9 @@
         svg.append(shape);
       }
       box.append(svg);
+      // hover resizes these without any mutation, so redraw on size changes
+      resizes?.observe(box);
+      resizes?.observe(box.querySelector(".zen-media-progress-bar"));
     }
     return svg;
   }
