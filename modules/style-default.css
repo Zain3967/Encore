@@ -51,7 +51,6 @@
     --progress-height: 4px;
     height: var(--progress-height) !important;
     border-radius: 999px !important;
-    background-color: transparent !important;
     transition: height 0.2s var(--zen-now-playing-media-ease) !important;
     &:hover {
       --progress-height: 7px;
@@ -64,15 +63,7 @@
     &::-moz-range-progress {
       background: var(--zen-primary-color) !important;
       border-radius: 999px !important;
-      box-shadow: none !important;
       height: var(--progress-height) !important;
-    }
-    &::-moz-range-thumb {
-      width: 0 !important;
-      height: 0 !important;
-      border: none !important;
-      background: transparent !important;
-      transform: none !important;
     }
   }
 
@@ -90,7 +81,6 @@
     & > .toolbarbutton-icon {
       border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
       corner-shape: var(--zen-now-playing-squircle) !important;
-      background-color: transparent !important;
     }
     &:hover > .toolbarbutton-icon {
       background-color: var(--zen-toolbar-element-bg-hover, color-mix(in srgb, currentColor 12%, transparent)) !important;
