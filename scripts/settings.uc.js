@@ -3,7 +3,7 @@
   const STYLE = "zen-now-playing-style";
   const SEEKBAR = "zen-now-playing-material-seekbar";
   const BLUR = "zen-now-playing-blur";
-  const FLAGS = ["zen-now-playing-nothing-controls-only", "zen-now-playing-nothing-red-pill"];
+  const FLAGS = ["zen-now-playing-nothing-controls-only", "zen-now-playing-nothing-red-pill", "zen-now-playing-glass-floating-art", "zen-now-playing-glass-hide-seekbar", "zen-now-playing-pin-on-hover"];
   const GLASS = ["zen-now-playing-glass-background", "zen-now-playing-glass-seekbar"];
   const COLORS = "zen-now-playing-material-colors";
   const DIM = "zen-now-playing-dim";
