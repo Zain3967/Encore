@@ -1,34 +1,51 @@
 <div align="center">
 
-# Encore
+<img src="assets/banner.png" alt="Encore, a sidebar media player for Zen Browser" width="100%">
 
-**A sidebar media player for Zen Browser, in five styles.**
+<p>
+  <a href="https://github.com/Zain3967/zen-now-playing/stargazers">
+    <img src="https://img.shields.io/github/stars/Zain3967/zen-now-playing?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub stars">
+  </a>
+  <a href="https://github.com/Zain3967/zen-now-playing/issues">
+    <img src="https://img.shields.io/github/issues/Zain3967/zen-now-playing?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub issues">
+  </a>
+  <a href="https://github.com/Zain3967/zen-now-playing/commits/main">
+    <img src="https://img.shields.io/github/last-commit/Zain3967/zen-now-playing?style=for-the-badge&color=ffffff&labelColor=000000" alt="Last commit">
+  </a>
+  <a href="theme.json">
+    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZain3967%2Fzen-now-playing%2Fmain%2Ftheme.json&query=%24.version&label=version&style=for-the-badge&color=ffffff&labelColor=000000" alt="Version">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-ffffff?style=for-the-badge&labelColor=000000" alt="MIT license">
+  </a>
+</p>
 
 <a href="https://zen-browser.app"><img src="assets/made-for-zen.png" alt="Made for Zen Browser" width="180"></a>
 
-![Zen Browser](https://img.shields.io/badge/Zen_Browser-1.26b-blue)
-![Sine mod](https://img.shields.io/badge/Sine-mod-555555)
-![License](https://img.shields.io/badge/license-MIT-green)
+**[Styles](#styles) · [Features](#features) · [Installation](#installation) · [Credits](#credits)**
 
 </div>
 
 ## Styles
 
-| Style | Description |
+Pick one under **Player style**, or choose **Zen default** to get Zen's own media bar back.
+
+| Style | Look |
 | --- | --- |
-| Default | macOS Now Playing look with a progress ring, using your Zen theme colors |
-| Material 3 Expressive | Full artwork background with a wavy or straight seekbar |
-| Nothing | Monochrome dot-matrix design with a dotted seekbar |
-| Samsung One UI | Artwork background with animated seekbar waves |
-| Liquid Glass | Large artwork with glass edges, over blurred artwork or a solid theme color |
+| **macOS** | Now Playing look with a progress ring, in your Zen theme colors |
+| **Material 3 Expressive** | Artwork background with a wavy or straight seekbar |
+| **Nothing** | Monochrome dot-matrix design with a dotted seekbar |
+| **Samsung One UI** | Artwork background with animated seekbar waves |
+| **Liquid Glass** | Large artwork and glass edges, edge to edge or floating |
 
 ## Features
 
-- Playback controls directly in the sidebar
-- Optional pin button that keeps the player open
+- Playback controls right in the sidebar
+- Liquid Glass backgrounds from blurred artwork, artwork colors or your theme
+- Optional pin button that keeps the player open, shown always or on hover
 - Stays visible during picture-in-picture
-- Optional YouTube channel pictures
-- Adjustable background blur for Material and One UI
+- Optional YouTube channel pictures and emoji-free titles
+- Adjustable background blur and dimming
 
 ## Installation
 
@@ -36,11 +53,11 @@
 2. In Sine's mod settings, add `Zain3967/zen-now-playing`.
 3. Restart Zen.
 
-Options are available in the mod's settings under Sine.
+All options are in the mod's settings under Sine.
 
 ## Credits
 
-- Based on the media player from [Zia](https://github.com/z1n-k/zia) by z1n-k (MIT).
+- Encore is based on the media player from [Zia](https://github.com/z1n-k/zia) by **z1n-k** (MIT).
 - [Doto](fonts/Doto-OFL.txt) font, under the SIL Open Font License.
 - Developed with the help of [Claude](https://claude.ai), an AI assistant by Anthropic.
 
