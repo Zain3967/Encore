@@ -95,6 +95,10 @@
         "value": "artwork"
       },
       {
+        "label": "Artwork colors",
+        "value": "colors"
+      },
+      {
         "label": "Theme color",
         "value": "zen"
       }
@@ -131,13 +135,31 @@
         }
       },
       {
-        "if": {
+        "not": {
           "property": "zen-now-playing-glass-background",
-          "value": "artwork"
+          "value": "zen"
         }
       }
     ],
     "operator": "AND"
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-glass-floating-art",
+    "label": "Floating artwork",
+    "defaultValue": false,
+    "conditions": [
+      { "if": { "property": "zen-now-playing-style", "value": "glass" } }
+    ]
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-glass-hide-seekbar",
+    "label": "Hide the seekbar and times",
+    "defaultValue": false,
+    "conditions": [
+      { "if": { "property": "zen-now-playing-style", "value": "glass" } }
+    ]
   },
   {
     "type": "string",
@@ -284,6 +306,15 @@
     "property": "zen-now-playing-pin-button",
     "label": "Replace the picture-in-picture button with a pin button",
     "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "zen-now-playing-pin-on-hover",
+    "label": "Show the pin button only on hover",
+    "defaultValue": false,
+    "conditions": [
+      { "if": { "property": "zen-now-playing-pin-button", "value": true } }
+    ]
   },
   {
     "type": "separator",
