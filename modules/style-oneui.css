@@ -98,7 +98,6 @@
   .zen-media-card.zen-media-card {
     /* colours are derived from the artwork */
     --zen-now-playing-accent: color-mix(in srgb, var(--zen-now-playing-media-glow-a) 40%, white);
-    --zen-now-playing-on-accent: color-mix(in srgb, var(--zen-now-playing-media-glow-a) 25%, black);
     --zen-now-playing-ink: color-mix(in srgb, var(--zen-now-playing-media-glow-a) 6%, white);
     --zen-now-playing-shade: color-mix(in srgb, var(--zen-now-playing-media-glow-a) 30%, black);
     color: var(--zen-now-playing-ink) !important;
@@ -113,26 +112,20 @@
       opacity: 1;
       background:
         linear-gradient(color-mix(in srgb, black var(--zen-now-playing-dim-amount, 0%), transparent) 0 0),
-        linear-gradient(
-          to right,
-          color-mix(in srgb, var(--zen-now-playing-shade) 55%, transparent),
-          color-mix(in srgb, var(--zen-now-playing-shade) 85%, transparent)
-        ),
+        linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 55%, transparent) 0 0),
         var(--zen-now-playing-cover, none) center / cover no-repeat;
     }
 
-    /* collapsed: artwork, then title over the controls */
-    --zen-now-playing-media-ring-size: 48px;
-    --zen-now-playing-media-art-size: 48px;
-    --zen-now-playing-ou-x: 56px;
-    --zen-now-playing-ou-info-y: 1px;
-    --zen-now-playing-ou-info-end: 0px;
+    /* collapsed: site icon and title over the controls, pin and mute at the right */
+    --zen-now-playing-ou-x: 20px;
+    --zen-now-playing-ou-info-y: 0px;
+    --zen-now-playing-ou-info-end: 30px;
     --zen-now-playing-ou-artist-h: 0px;
     --zen-now-playing-ou-artist-o: 0;
-    --zen-now-playing-ou-prog-y: 40px;
-    --zen-now-playing-ou-btn-y: 21px;
+    --zen-now-playing-ou-prog-y: 52px;
+    --zen-now-playing-ou-btn-y: 22px;
+    --zen-now-playing-ou-pin-y: -4px;
     --zen-now-playing-ou-open-o: 0;
-    --zen-now-playing-ou-open-s: 0.6;
     --zen-now-playing-ou-open-events: none;
   }
 
@@ -141,7 +134,7 @@
       position: relative;
     }
 
-    :is(.zen-media-focus-button, .zen-media-info-vbox, .zen-media-progress-hbox, .toolbarbutton-1) {
+    :is(.zen-media-info-vbox, .zen-media-progress-hbox, .toolbarbutton-1) {
       position: absolute;
       grid-area: auto;
       right: auto;
@@ -159,43 +152,24 @@
         scale 0.4s var(--zen-now-playing-m-spring) !important;
     }
 
-    .zen-media-focus-button {
-      /* Zen keeps this button relative, which let the grid centre it */
-      position: absolute !important;
-      left: 0;
-      top: 0;
-
-      .zen-now-playing-ring {
-        display: none;
-      }
-
-      > .toolbarbutton-icon,
-      image {
-        clip-path: none;
-        transition:
-          width var(--zen-now-playing-m-time) var(--zen-now-playing-m-ease),
-          height var(--zen-now-playing-m-time) var(--zen-now-playing-m-ease),
-          min-width var(--zen-now-playing-m-time) var(--zen-now-playing-m-ease),
-          min-height var(--zen-now-playing-m-time) var(--zen-now-playing-m-ease),
-          border-radius var(--zen-now-playing-m-time) var(--zen-now-playing-m-ease),
-          scale 0.4s var(--zen-now-playing-m-spring),
-          opacity 0.2s ease,
-          filter 0.2s ease !important;
-      }
-    }
-
+    /* no artwork beside the text: it is already the background */
+    .zen-media-focus-button,
     .zen-media-close-button {
       display: none !important;
     }
 
-    .zen-media-focus-button {
-      filter: drop-shadow(0 2px 5px color-mix(in srgb, black 35%, transparent));
-
-      > .toolbarbutton-icon,
-      image {
-        border-radius: 14px !important;
-        corner-shape: round !important;
-      }
+    /* site icon, top left */
+    &[style*="--zen-now-playing-site"] .zen-media-main-vbox::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 0;
+      align-self: start;
+      justify-self: start;
+      width: 14px;
+      height: 14px;
+      background: var(--zen-now-playing-site) center / contain no-repeat;
+      filter: drop-shadow(0 1px 2px color-mix(in srgb, black 60%, transparent));
     }
 
     .zen-media-info-vbox {
@@ -225,6 +199,7 @@
     }
 
     .zen-media-artist {
+      line-height: 14px;
       font-size: 10.5px !important;
       max-height: var(--zen-now-playing-ou-artist-h);
       opacity: var(--zen-now-playing-ou-artist-o) !important;
@@ -335,37 +310,27 @@
     }
 
     .zen-media-previoustrack-button.toolbarbutton-1 {
-      left: calc(var(--zen-now-playing-ou-x) + (100% - var(--zen-now-playing-ou-x)) * 0.22 - 14px);
+      left: calc(50% - 48px);
     }
 
     .zen-media-playpause-button.toolbarbutton-1 {
-      left: calc(var(--zen-now-playing-ou-x) + (100% - var(--zen-now-playing-ou-x)) * 0.5 - 14px);
-
-      > .toolbarbutton-icon {
-        background-color: var(--zen-now-playing-accent) !important;
-        color: var(--zen-now-playing-on-accent) !important;
-        fill: var(--zen-now-playing-on-accent) !important;
-      }
+      left: calc(50% - 14px);
     }
 
     .zen-media-nexttrack-button.toolbarbutton-1 {
-      left: calc(var(--zen-now-playing-ou-x) + (100% - var(--zen-now-playing-ou-x)) * 0.78 - 14px);
-    }
-
-    :is(.zen-media-mute-button, .zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
-      opacity: var(--zen-now-playing-ou-open-o) !important;
-      scale: var(--zen-now-playing-ou-open-s);
-      pointer-events: var(--zen-now-playing-ou-open-events);
+      left: calc(50% + 20px);
     }
 
     :is(.zen-media-pip-button, .zen-now-playing-pin-button).toolbarbutton-1 {
       left: calc(100% - 28px);
-      top: 6px;
+      top: var(--zen-now-playing-ou-pin-y);
+      opacity: 1 !important;
     }
 
     .zen-media-mute-button.toolbarbutton-1 {
       left: calc(100% - 28px);
       top: var(--zen-now-playing-ou-btn-y);
+      opacity: 1 !important;
       list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='context-fill'%3E%3Cpath d='M3 9h4l5-4.5v15L7 15H3z'/%3E%3Cpath d='M15 8.5q3 3.500 0 7l1.500 1.500q4.500-5 0-10z'/%3E%3C/svg%3E") !important;
     }
   }
@@ -394,24 +359,14 @@
   /* open: on hover, or the front card while pinned. Only the values change */
   &:hover .zen-media-card.zen-media-card,
   &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([stacked-behind]) {
-    --zen-now-playing-media-ring-size: 38px;
-    --zen-now-playing-media-art-size: 38px;
     --zen-now-playing-ou-x: 0px;
-    --zen-now-playing-ou-info-y: 3px;
-    --zen-now-playing-ou-info-end: 34px;
-    --zen-now-playing-ou-artist-h: 16px;
+    --zen-now-playing-ou-info-y: 20px;
+    --zen-now-playing-ou-info-end: 0px;
+    --zen-now-playing-ou-artist-h: 14px;
     --zen-now-playing-ou-artist-o: 0.7;
-    --zen-now-playing-ou-prog-y: 46px;
     --zen-now-playing-ou-btn-y: 82px;
     --zen-now-playing-ou-open-o: 1;
-    --zen-now-playing-ou-open-s: 1;
     --zen-now-playing-ou-open-events: auto;
-
-    /* the title sits beside the artwork, the controls span the card */
-    .zen-media-info-vbox {
-      left: 47px;
-      width: calc(100% - 47px - 34px) !important;
-    }
   }
 }
 
