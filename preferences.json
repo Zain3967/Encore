@@ -5,12 +5,17 @@
   },
   {
     "type": "dropdown",
+    "placeholder": false,
     "property": "zen-now-playing-style",
     "label": "Player style",
     "defaultValue": "default",
     "options": [
       {
-        "label": "Default",
+        "label": "Zen default",
+        "value": "zen"
+      },
+      {
+        "label": "macOS",
         "value": "default"
       },
       {
@@ -38,6 +43,7 @@
   },
   {
     "type": "dropdown",
+    "placeholder": false,
     "property": "zen-now-playing-material-colors",
     "label": "Colors",
     "defaultValue": "artwork",
@@ -62,6 +68,7 @@
   },
   {
     "type": "dropdown",
+    "placeholder": false,
     "property": "zen-now-playing-material-seekbar",
     "label": "Seekbar shape",
     "defaultValue": "wavy",
@@ -86,6 +93,7 @@
   },
   {
     "type": "dropdown",
+    "placeholder": false,
     "property": "zen-now-playing-glass-background",
     "label": "Background",
     "defaultValue": "artwork",
@@ -114,6 +122,7 @@
   },
   {
     "type": "dropdown",
+    "placeholder": false,
     "property": "zen-now-playing-glass-seekbar",
     "label": "Seekbar color",
     "defaultValue": "artwork",
@@ -263,7 +272,8 @@
   },
   {
     "type": "separator",
-    "label": "Controls"
+    "label": "Controls",
+    "id": "zen-now-playing-controls-heading"
   },
   {
     "type": "checkbox",
@@ -318,7 +328,8 @@
   },
   {
     "type": "separator",
-    "label": "Behavior"
+    "label": "Behavior",
+    "id": "zen-now-playing-behavior-heading"
   },
   {
     "type": "checkbox",
