@@ -1,4 +1,40 @@
-/* Nothing inspired style. The style attribute comes from scripts/style.uc.js */
+/* Nothing inspired style. The style attribute comes from scripts/settings.uc.js */
+/* what this style takes from the default look */
+#zen-media-controls-toolbar:where([zen-now-playing-style="nothing"]) {
+  .zen-media-card {
+    &::before {
+      transition: opacity 0.3s var(--zen-now-playing-media-ease);
+    }
+  }
+
+  .zen-media-card:not(.playing) .zen-media-focus-button :is(image, .toolbarbutton-icon) {
+    opacity: 0.75;
+    filter: saturate(0.75);
+  }
+
+  .zen-media-progress-bar {
+    height: var(--progress-height) !important;
+    border-radius: 999px !important;
+    transition: height 0.2s var(--zen-now-playing-media-ease) !important;
+  }
+
+  .toolbarbutton-1 {
+    border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
+    color: color-mix(in srgb, currentColor 92%, transparent) !important;
+    & > .toolbarbutton-icon {
+      border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
+    }
+    &:hover > .toolbarbutton-icon {
+      background-color: var(--zen-toolbar-element-bg-hover, color-mix(in srgb, currentColor 12%, transparent)) !important;
+    }
+  }
+
+  .zen-media-playpause-button > .toolbarbutton-icon {
+    color: color-mix(in srgb, currentColor 92%, transparent) !important;
+    fill: color-mix(in srgb, currentColor 92%, transparent) !important;
+  }
+}
+
 @font-face {
   font-family: "Zen Now Playing Dot";
   src: url("../fonts/Doto.ttf");

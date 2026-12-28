@@ -1,4 +1,82 @@
-/* Liquid Glass style. The attributes come from scripts/style.uc.js */
+/* Liquid Glass style. The attributes come from scripts/settings.uc.js */
+/* what this style takes from the default look */
+#zen-media-controls-toolbar:where([zen-now-playing-style="glass"]) {
+  .zen-media-card {
+    &::before {
+      background:
+        radial-gradient(170px 110px at 16px 6px, color-mix(in srgb, var(--zen-now-playing-media-glow-a) 32%, transparent), transparent 72%),
+        radial-gradient(220px 120px at 60% -40px, color-mix(in srgb, var(--zen-now-playing-media-glow-b) 16%, transparent), transparent 75%);
+      transition: opacity 0.3s var(--zen-now-playing-media-ease);
+    }
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .zen-media-card:not(.playing) .zen-media-focus-button :is(image, .toolbarbutton-icon) {
+    opacity: 0.75;
+    filter: saturate(0.75);
+  }
+
+  .zen-media-title {
+    font-weight: var(--zen-now-playing-folder-weight) !important;
+    font-size: 1.08em !important;
+  }
+
+  .zen-media-artist {
+    color: color-mix(in srgb, currentColor 65%, transparent) !important;
+    font-size: 0.95em !important;
+  }
+
+  .zen-media-current-time,
+  .zen-media-duration {
+    color: color-mix(in srgb, currentColor 65%, transparent) !important;
+    font-size: 10px !important;
+  }
+
+  .zen-media-progress-bar {
+    --progress-height: 4px;
+    height: var(--progress-height) !important;
+    border-radius: 999px !important;
+    transition: height 0.2s var(--zen-now-playing-media-ease) !important;
+    &::-moz-range-track {
+      background: var(--zen-colors-secondary, rgba(128, 128, 128, 0.3)) !important;
+      border-radius: 999px !important;
+      height: var(--progress-height) !important;
+    }
+    &::-moz-range-progress {
+      border-radius: 999px !important;
+      height: var(--progress-height) !important;
+    }
+    &::-moz-range-thumb {
+      width: 0 !important;
+      height: 0 !important;
+    }
+  }
+
+  &:hover .zen-media-card,
+  &[zen-now-playing-pinned] .zen-media-card:not([stacked-behind]) {
+    .zen-media-progress-bar {
+      --progress-height: 6px;
+    }
+  }
+
+  .toolbarbutton-1 {
+    border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
+    & > .toolbarbutton-icon {
+      border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
+    }
+    &:hover > .toolbarbutton-icon {
+      background-color: var(--zen-toolbar-element-bg-hover, color-mix(in srgb, currentColor 12%, transparent)) !important;
+    }
+  }
+
+  .zen-media-playpause-button > .toolbarbutton-icon {
+    color: color-mix(in srgb, currentColor 92%, transparent) !important;
+    fill: color-mix(in srgb, currentColor 92%, transparent) !important;
+  }
+}
+
 #zen-media-controls-toolbar[zen-now-playing-style="glass"] {
   --zen-now-playing-media-card-height: 64px;
   --zen-now-playing-media-card-height-open: 100px;

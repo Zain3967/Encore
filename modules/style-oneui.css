@@ -1,5 +1,89 @@
-/* Samsung One UI inspired style. The style attribute comes from scripts/style.uc.js,
-   the seekbar waves from scripts/waves.uc.js */
+/* Samsung One UI inspired style. settings.uc.js sets the attributes,
+   seekbar-waves.uc.js draws the waves */
+/* what this style takes from the default look */
+#zen-media-controls-toolbar:where([zen-now-playing-style="oneui"]) {
+  --zen-now-playing-glass-edge: inset 0 1px 0.5px -0.5px rgba(255, 255, 255, 0.29),
+    inset 0 -1px 0.5px -0.5px rgba(255, 255, 255, 0.27),
+    inset 0 3px 2px -2px rgba(255, 255, 255, 0.11),
+    inset 0 -3px 2px -2px rgba(255, 255, 255, 0.085),
+    -0.5px 0 0.5px rgba(0, 0, 0, 0.5),
+    0.5px 0 0.5px rgba(0, 0, 0, 0.5),
+    0 0 0.5px 0.25px rgba(0, 0, 0, 0.25);
+}
+
+#zen-media-controls-toolbar:where([zen-now-playing-style="oneui"]) {
+  .zen-media-card {
+    &::before {
+      transition: opacity 0.3s var(--zen-now-playing-media-ease);
+    }
+    box-shadow: var(--zen-now-playing-media-edge, var(--zen-now-playing-glass-edge)) !important;
+  }
+
+  .zen-media-card:not(.playing) .zen-media-focus-button :is(image, .toolbarbutton-icon) {
+    opacity: 0.75;
+    filter: saturate(0.75);
+  }
+
+  .zen-media-title {
+    font-weight: var(--zen-now-playing-folder-weight) !important;
+    font-size: 1.08em !important;
+  }
+
+  .zen-media-artist {
+    color: color-mix(in srgb, currentColor 65%, transparent) !important;
+    font-size: 0.95em !important;
+  }
+
+  .zen-media-current-time,
+  .zen-media-duration {
+    color: color-mix(in srgb, currentColor 65%, transparent) !important;
+    font-size: 10px !important;
+  }
+
+  .zen-media-progress-bar {
+    --progress-height: 4px;
+    height: var(--progress-height) !important;
+    border-radius: 999px !important;
+    transition: height 0.2s var(--zen-now-playing-media-ease) !important;
+    &::-moz-range-track {
+      background: var(--zen-colors-secondary, rgba(128, 128, 128, 0.3)) !important;
+      border-radius: 999px !important;
+      height: var(--progress-height) !important;
+    }
+    &::-moz-range-progress {
+      border-radius: 999px !important;
+      height: var(--progress-height) !important;
+    }
+    &::-moz-range-thumb {
+      width: 0 !important;
+      height: 0 !important;
+    }
+  }
+
+  &:hover .zen-media-card,
+  &[zen-now-playing-pinned] .zen-media-card:not([stacked-behind]) {
+    .zen-media-progress-bar {
+      --progress-height: 6px;
+    }
+  }
+
+  .toolbarbutton-1 {
+    border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
+    color: color-mix(in srgb, currentColor 92%, transparent) !important;
+    & > .toolbarbutton-icon {
+      border-radius: calc(8px * var(--zen-now-playing-squircle-grow)) !important;
+    }
+    &:hover > .toolbarbutton-icon {
+      background-color: var(--zen-toolbar-element-bg-hover, color-mix(in srgb, currentColor 12%, transparent)) !important;
+    }
+  }
+
+  .zen-media-playpause-button > .toolbarbutton-icon {
+    color: color-mix(in srgb, currentColor 92%, transparent) !important;
+    fill: color-mix(in srgb, currentColor 92%, transparent) !important;
+  }
+}
+
 #zen-media-controls-toolbar[zen-now-playing-style="oneui"] {
   --zen-now-playing-media-card-height: 64px;
   --zen-now-playing-media-card-height-open: 124px;
