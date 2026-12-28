@@ -15,6 +15,11 @@
     display: none !important;
   }
 
+  &[zen-now-playing-pin-on-hover]:not(:hover) .zen-media-card.zen-media-card.zen-media-card .zen-now-playing-pin-button.toolbarbutton-1 {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
   /* keep the open card off the bottom tabs. margin-top moves the layout, which is
      needed here so the tabs actually make room */
   transition: margin-top 0.3s cubic-bezier(0.25, 1, 0.5, 1);
