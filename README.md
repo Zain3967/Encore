@@ -50,7 +50,7 @@ Pick one under **Player style**, or choose **Zen default** to get Zen's own medi
 ## Installation
 
 1. Install [Sine](https://github.com/CosmoCreeper/Sine) and allow JavaScript from unofficial sources in its settings.
-2. In Sine's mod settings, add `Zain3967/zen-now-playing`.
+2. In Sine's mod settings, add `Zain3967/Encore`.
 3. Restart Zen.
 
 All options are in the mod's settings under Sine.
