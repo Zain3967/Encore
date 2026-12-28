@@ -261,10 +261,22 @@
       margin 0.3s var(--zen-now-playing-media-ease) !important;
   }
 
-  /* the seekbar's place in its row; each style draws it */
   .zen-media-progress-bar {
     flex: 1;
     margin: 0 !important;
+    background-color: transparent !important;
+
+    &::-moz-range-progress {
+      box-shadow: none !important;
+    }
+
+    &::-moz-range-thumb {
+      width: 0 !important;
+      height: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      transform: none !important;
+    }
   }
 
   /* the sound bars stay at the title's end. Previous, play/pause and next sit in the middle
@@ -421,6 +433,7 @@
       width: 28px !important;
       height: 28px !important;
       padding: 6px !important;
+      background-color: transparent !important;
     }
     &:active {
       scale: 1 !important;
