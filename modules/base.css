@@ -1,5 +1,5 @@
 /* What every style shares: layout, opening and closing, icons. No looks. */
-#zen-media-controls-toolbar {
+#zen-media-controls-toolbar:not(:where([zen-now-playing-style="zen"])) {
   --zen-now-playing-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
   --zen-now-playing-spring-time: 0.42s;
   --zen-now-playing-squircle: superellipse(1.93);
@@ -16,17 +16,17 @@
 }
 
 @supports not (corner-shape: round) {
-  #zen-media-controls-toolbar {
+  #zen-media-controls-toolbar:not(:where([zen-now-playing-style="zen"])) {
     --zen-now-playing-squircle-grow: 1;
   }
 }
 
 /* Zen's floating music notes */
-.zen-media-notes {
+:where(:root:not(:has(#zen-media-controls-toolbar[zen-now-playing-style="zen"]))) .zen-media-notes {
   display: none !important;
 }
 
-#zen-media-controls-toolbar {
+#zen-media-controls-toolbar:not(:where([zen-now-playing-style="zen"])) {
   --zen-now-playing-media-ease: var(--zen-media-stack-easing, cubic-bezier(0.25, 1, 0.5, 1));
   /* the squircle shared by (the card, its glow, the stack) */
   border-radius: calc(var(--zen-now-playing-media-radius) * var(--zen-now-playing-squircle-grow)) !important;
@@ -477,7 +477,7 @@
 }
 
 /* not while the front card fades away: the one behind showed almost empty until it took its place */
-#zen-media-controls-toolbar:not(:hover):has(.zen-media-card[stacked-behind]):not(:has(.zen-media-card:not([stacked-behind]):is([zen-hiding], [zen-removing]))) .zen-media-card[stacked-behind] {
+#zen-media-controls-toolbar:not(:where([zen-now-playing-style="zen"])):not(:hover):has(.zen-media-card[stacked-behind]):not(:has(.zen-media-card:not([stacked-behind]):is([zen-hiding], [zen-removing]))) .zen-media-card[stacked-behind] {
   mask: linear-gradient(
     #000 0 calc(var(--zen-media-stack-peek, 8px) * var(--zen-media-card-peek-level, 1) / (1 - 0.04 * var(--zen-media-card-peek-level, 1))),
     transparent 0
