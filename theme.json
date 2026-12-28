@@ -4,14 +4,49 @@
   "description": "Your music, front and center. Five looks for Zen's sidebar player.",
   "readme": "https://raw.githubusercontent.com/Zain3967/zen-now-playing/main/README.md",
   "author": "Zain3967",
-  "version": "1.14.3",
+  "version": "2.0.0",
   "updatedAt": "2026-12-28T00:00:00Z",
   "style": {
     "chrome": "chrome.css",
     "content": "content.css"
   },
   "scripts": {
-    "scripts/now-playing.uc.js": {
+    "scripts/core.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/cards.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/colors.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/artwork.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/progress.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/text.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/soundbars.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ]
+    },
+    "scripts/settings.uc.js": {
       "include": [
         "chrome://browser/content/browser.xhtml"
       ]
@@ -21,17 +56,12 @@
         "chrome://browser/content/browser.xhtml"
       ]
     },
-    "scripts/style.uc.js": {
+    "scripts/seekbar-wavy.uc.js": {
       "include": [
         "chrome://browser/content/browser.xhtml"
       ]
     },
-    "scripts/waves.uc.js": {
-      "include": [
-        "chrome://browser/content/browser.xhtml"
-      ]
-    },
-    "scripts/material-seekbar.uc.js": {
+    "scripts/seekbar-waves.uc.js": {
       "include": [
         "chrome://browser/content/browser.xhtml"
       ]
