@@ -387,28 +387,58 @@
   }
 
   /* background: blurred artwork, white text and icons */
-  &[zen-now-playing-glass-background="artwork"] {
+   /* artwork edge to edge, as tall as the card, unless it is set to float */
+  &:not([zen-now-playing-glass-floating-art]) {
+    .zen-media-card.zen-media-card:not([media-sharing]) {
+      --zen-now-playing-media-ring-size: 64px;
+      --zen-now-playing-media-art-size: 64px;
+      --zen-now-playing-lg-x: 64px;
+
+      .zen-media-focus-button {
+        /* back over the card's 8px padding */
+        left: -8px;
+        top: -8px;
+        filter: none;
+
+        > .toolbarbutton-icon,
+        image {
+          padding: 0 !important;
+          border-radius: 0 !important;
+          scale: 1;
+        }
+      }
+    }
+
+    &:hover .zen-media-card.zen-media-card:not([media-sharing]),
+    &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([media-sharing], [stacked-behind]) {
+      --zen-now-playing-media-ring-size: 100px;
+      --zen-now-playing-media-art-size: 100px;
+      --zen-now-playing-lg-x: 99px;
+    }
+  }
+
+  /* no seekbar or times: the artist stays and the buttons move up */
+  &[zen-now-playing-glass-hide-seekbar] {
+    .zen-media-card.zen-media-card:not([media-sharing]) .zen-media-progress-hbox {
+      display: none !important;
+    }
+
+    &:hover .zen-media-card.zen-media-card:not([media-sharing]),
+    &[zen-now-playing-pinned] .zen-media-card.zen-media-card:not([media-sharing], [stacked-behind]) {
+      --zen-now-playing-lg-info-y: 14px;
+      --zen-now-playing-lg-artist-h: 16px;
+      --zen-now-playing-lg-artist-o: 0.7;
+      --zen-now-playing-lg-btn-y: 52px;
+    }
+  }
+
+  /* backgrounds made from the artwork: white text and icons */
+  &:is([zen-now-playing-glass-background="artwork"], [zen-now-playing-glass-background="colors"]) {
     .zen-media-card.zen-media-card {
       --zen-now-playing-accent: color-mix(in srgb, var(--zen-now-playing-media-glow-a) 70%, white);
       --zen-now-playing-shade: color-mix(in srgb, var(--zen-now-playing-media-glow-a) 30%, black);
       color: white !important;
       background-color: var(--zen-now-playing-shade) !important;
-
-      &::before {
-        inset: calc(-2 * var(--zen-now-playing-backdrop-blur, 40px));
-        border-radius: 0 !important;
-        filter: blur(var(--zen-now-playing-backdrop-blur, 40px)) saturate(1.4);
-        opacity: 1;
-        background:
-          linear-gradient(color-mix(in srgb, black var(--zen-now-playing-dim-amount, 0%), transparent) 0 0),
-          linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 35%, transparent) 0 0),
-          var(--zen-now-playing-cover, none) center / cover no-repeat;
-        transition: scale 0.6s var(--zen-now-playing-m-ease);
-      }
-
-      &:hover::before {
-        scale: 1.08;
-      }
 
       :is(.zen-media-title, .zen-media-current-time, .zen-media-duration, .toolbarbutton-1) {
         color: white !important;
@@ -426,6 +456,36 @@
 
     &[zen-now-playing-glass-seekbar="white"] .zen-media-card.zen-media-card {
       --zen-now-playing-accent: white;
+    }
+  }
+
+  /* blurred artwork */
+  &[zen-now-playing-glass-background="artwork"] .zen-media-card.zen-media-card {
+    &::before {
+      inset: calc(-2 * var(--zen-now-playing-backdrop-blur, 40px));
+      border-radius: 0 !important;
+      filter: blur(var(--zen-now-playing-backdrop-blur, 40px)) saturate(1.4);
+      opacity: 1;
+      background:
+        linear-gradient(color-mix(in srgb, black var(--zen-now-playing-dim-amount, 0%), transparent) 0 0),
+        linear-gradient(color-mix(in srgb, var(--zen-now-playing-shade) 35%, transparent) 0 0),
+        var(--zen-now-playing-cover, none) center / cover no-repeat;
+      transition: scale 0.6s var(--zen-now-playing-m-ease);
+    }
+
+    &:hover::before {
+      scale: 1.08;
+    }
+  }
+
+  /* the artwork's two colors as a smooth wash */
+  &[zen-now-playing-glass-background="colors"] .zen-media-card.zen-media-card {
+    background-image: linear-gradient(105deg,
+      color-mix(in srgb, var(--zen-now-playing-media-glow-a) 62%, black),
+      color-mix(in srgb, var(--zen-now-playing-media-glow-b) 48%, black)) !important;
+
+    &::before {
+      display: none;
     }
   }
 
