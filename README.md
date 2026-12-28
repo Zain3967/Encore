@@ -58,10 +58,9 @@ All options are in the mod's settings under Sine.
 ## Credits
 
 - Encore is based on the media player from [Zia](https://github.com/z1n-k/zia) by **z1n-k** (MIT).
+- One UI seekbar waves adapted from [One UI Media Progress Bar](https://codepen.io/zkreations/pen/JoKgRYy) by **Daniel (zkreations)** (MIT).
 - [Doto](fonts/Doto-OFL.txt) font, under the SIL Open Font License.
 - Developed with the help of [Claude](https://claude.ai), an AI assistant by Anthropic.
-
-This project is not affiliated with Zen Browser, Samsung, Nothing, Google or Apple.
 
 ## License
 
