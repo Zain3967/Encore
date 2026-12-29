@@ -3,17 +3,17 @@
 <img src="assets/banner.png" alt="Encore, a sidebar media player for Zen Browser" width="100%">
 
 <p>
-  <a href="https://github.com/Zain3967/zen-now-playing/stargazers">
-    <img src="https://img.shields.io/github/stars/Zain3967/zen-now-playing?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub stars">
+  <a href="https://github.com/Zain3967/Encore/stargazers">
+    <img src="https://img.shields.io/github/stars/Zain3967/Encore?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub stars">
   </a>
-  <a href="https://github.com/Zain3967/zen-now-playing/issues">
-    <img src="https://img.shields.io/github/issues/Zain3967/zen-now-playing?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub issues">
+  <a href="https://github.com/Zain3967/Encore/issues">
+    <img src="https://img.shields.io/github/issues/Zain3967/Encore?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub issues">
   </a>
-  <a href="https://github.com/Zain3967/zen-now-playing/commits/main">
-    <img src="https://img.shields.io/github/last-commit/Zain3967/zen-now-playing?style=for-the-badge&color=ffffff&labelColor=000000" alt="Last commit">
+  <a href="https://github.com/Zain3967/Encore/commits/main">
+    <img src="https://img.shields.io/github/last-commit/Zain3967/Encore?style=for-the-badge&color=ffffff&labelColor=000000" alt="Last commit">
   </a>
   <a href="theme.json">
-    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZain3967%2Fzen-now-playing%2Fmain%2Ftheme.json&query=%24.version&label=version&style=for-the-badge&color=ffffff&labelColor=000000" alt="Version">
+    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FZain3967%2FEncore%2Fmain%2Ftheme.json&query=%24.version&label=version&style=for-the-badge&color=ffffff&labelColor=000000" alt="Version">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-ffffff?style=for-the-badge&labelColor=000000" alt="MIT license">
